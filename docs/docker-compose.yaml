@@ -1,0 +1,169 @@
+name: pai_smart
+
+services:
+  mysql:
+    container_name: mysql
+    image: mysql:8
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456   # 与 application.yml spring.datasource.password 默认值一致
+    volumes:
+      - mysql-data:/var/lib/mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --explicit_defaults_for_timestamp=true --lower_case_table_names=1
+    healthcheck:
+      start_period: 5s
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 5s
+      retries: 5
+
+  minio:
+    container_name: minio
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    restart: always
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+    environment:
+      MINIO_ROOT_USER: minioadmin   # 与 application.yml minio.accessKey/secretKey 默认值一致
+      MINIO_ROOT_PASSWORD: minioadmin
+    command: server /data --console-address ":9001" -address ":9000"
+
+  redis:
+    image: redis
+    container_name: redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      start_period: 5s
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    command: redis-server --bind 0.0.0.0 --port 6379 --requirepass 123456 --appendonly yes   # 与 application.yml redis.password 默认值一致
+
+  kafka:
+    image: bitnamilegacy/kafka:latest
+    container_name: kafka       # 如果需要按照新的命名规则，请改为 pai_smart_kafka
+    restart: always
+    ports:
+      - "9092:9092"
+      - "9093:9093"
+    environment:
+      - KAFKA_CFG_NODE_ID=0
+      - KAFKA_CFG_PROCESS_ROLES=controller,broker
+      - KAFKA_CFG_CONTROLLER_LISTENER_NAMES=CONTROLLER
+      - KAFKA_CFG_CONTROLLER_QUORUM_VOTERS=0@localhost:9093
+
+      # 监听器配置
+      - KAFKA_CFG_LISTENERS=CONTROLLER://:9093,PLAINTEXT://:9092
+      - KAFKA_CFG_ADVERTISED_LISTENERS=PLAINTEXT://localhost:9092
+      - KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP=CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+
+    volumes:
+      - kafka-data:/bitnami/kafka
+    command:
+      - sh
+      - -c
+      - |
+        # 启动 Kafka（使用 bitnami 完整初始化流程）
+        /opt/bitnami/scripts/kafka/run.sh &
+
+        # 等待 Kafka 完全启动（更可靠的检测方式）
+        echo "Waiting for Kafka to start..."
+        while ! kafka-topics.sh --bootstrap-server localhost:9092 --list 2>/dev/null; do
+          sleep 2
+        done
+
+        # 创建应用实际使用的 topic（与 application.yml spring.kafka.topic.* 保持一致）
+        echo "Creating topic: file-processing-topic1"
+        kafka-topics.sh --create \
+          --bootstrap-server localhost:9092 \
+          --replication-factor 1 \
+          --partitions 1 \
+          --topic file-processing-topic1 2>/dev/null || true
+        echo "Creating topic: file-processing-dlt"
+        kafka-topics.sh --create \
+          --bootstrap-server localhost:9092 \
+          --replication-factor 1 \
+          --partitions 1 \
+          --topic file-processing-dlt 2>/dev/null || true
+
+        # 创建第二个主题 vectorization（阶段5：向量化）
+        echo "Creating topic: vectorize-topic1"
+        kafka-topics.sh --create \
+          --bootstrap-server localhost:9092 \
+          --replication-factor 1 \
+          --partitions 1 \
+          --topic vectorize-topic1 2>/dev/null || true
+        echo "Creating topic: vectorize-dlt"
+        kafka-topics.sh --create \
+          --bootstrap-server localhost:9092 \
+          --replication-factor 1 \
+          --partitions 1 \
+          --topic vectorize-dlt 2>/dev/null || true
+        # 保持容器运行
+        tail -f /dev/null
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "kafka-topics.sh --bootstrap-server localhost:9092 --list || exit 1",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+  es:
+    image: elasticsearch:8.10.4
+    container_name: es
+    restart: always
+    ports:
+      - 9200:9200
+    volumes:
+      - es-data:/usr/share/elasticsearch/data
+    environment:
+      - ELASTIC_PASSWORD=123456     # 与 application.yml elasticsearch.password 默认值一致
+      - node.name=pai-smart-es01
+      - discovery.type=single-node
+      - xpack.license.self_generated.type=basic
+      - xpack.security.enabled=true
+      - xpack.security.enrollment.enabled=false
+      # ES 8 默认启用 https（自签证书，应用侧 EsConfig 已忽略证书校验）
+      - cluster.name=pai-smart-es-cluster
+
+      # 内存配置 (根据可用RAM调整)
+      - ES_JAVA_OPTS=-Xms2g -Xmx2g
+    deploy:
+      resources:
+        limits:
+          memory: 2g
+    command: >
+      bash -c "
+      if ! elasticsearch-plugin list | grep -q 'analysis-ik'; then
+        echo 'Installing analysis-ik plugin...';
+        elasticsearch-plugin install --batch https://release.infinilabs.com/analysis-ik/stable/elasticsearch-analysis-ik-8.10.4.zip;
+      else
+        echo 'analysis-ik plugin already installed.';
+      fi;
+      /usr/local/bin/docker-entrypoint.sh
+      "
+    healthcheck:
+      test: ['CMD', 'curl', '-sk', '-u', 'elastic:123456', 'https://localhost:9200/_cluster/health']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  redis-data:
+  mysql-data:
+  minio-data:
+  kafka-data:
+  es-data:

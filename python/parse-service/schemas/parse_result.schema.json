@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ParseResult",
+  "description": "FinSight /parse 响应契约（唯一契约源，主控裁决 #1：字段名锁定 blockType）。A 侧 pydantic 模型由本 Schema 断言，B 侧 ParseBlock 以 @JsonProperty(\"blockType\") 对齐。",
+  "type": "object",
+  "required": ["docId", "sourceFile", "totalPages", "version", "scanned", "ocrConfidence", "ocrError", "blocks"],
+  "properties": {
+    "docId": { "type": "string", "description": "fileMd5（文件内容 MD5，32 位小写 hex）" },
+    "sourceFile": { "type": "string", "description": "原始文件名（可选，缺省为空串）" },
+    "totalPages": { "type": "integer", "minimum": 0 },
+    "version": { "type": "string", "const": "1.0" },
+    "scanned": { "type": "boolean", "description": "是否含扫描页（OCR 兜底）" },
+    "ocrConfidence": { "type": ["number", "null"], "minimum": 0.0, "maximum": 1.0, "description": "OCR 平均置信度，非扫描件为 null" },
+    "ocrError": { "type": ["string", "null"], "description": "OCR 错误信号（如 OCR_MODEL_MISSING），无错误为 null" },
+    "blocks": {
+      "type": "array",
+      "description": "按 (pageNo, 阅读顺序) 排序的解析块，blockId 连续 b-001…",
+      "items": { "$ref": "#/definitions/Block" }
+    }
+  },
+  "definitions": {
+    "Block": {
+      "type": "object",
+      "required": ["blockId", "blockType", "pageNo", "text", "tableMarkdown", "headingPath", "bbox"],
+      "properties": {
+        "blockId": { "type": "string", "description": "连续编号 b-001, b-002, …" },
+        "blockType": { "type": "string", "enum": ["paragraph", "table", "header", "footer"], "description": "字段名锁定 blockType（主控裁决 #1）；OCR 块归 paragraph；header/footer 通常已剔除" },
+        "pageNo": { "type": "integer", "minimum": 1, "description": "1 基页码" },
+        "text": { "type": "string", "description": "块文本；table 块 text 为空、内容在 tableMarkdown" },
+        "tableMarkdown": { "type": "string", "description": "表格 Markdown（每行 | 数量一致），非表格块为空串" },
+        "headingPath": { "type": "string", "description": "标题全路径，\"/\" 分隔；无标题上下文为 \"\"" },
+        "bbox": { "$ref": "#/definitions/BBox" }
+      }
+    },
+    "BBox": {
+      "type": "object",
+      "required": ["x0", "y0", "x1", "y1"],
+      "properties": {
+        "x0": { "type": "number", "description": "左边界（pt，左上原点）" },
+        "y0": { "type": "number", "description": "上边界（pt，左上原点）" },
+        "x1": { "type": "number", "description": "右边界（pt）" },
+        "y1": { "type": "number", "description": "下边界（pt）" }
+      }
+    }
+  }
+}

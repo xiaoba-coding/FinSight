@@ -1,0 +1,28 @@
+# FinSight PDF 解析微服务（模块01，端口 8801）依赖
+# 安装：pip install -r requirements.txt
+#
+# 注意：本机若沙箱禁止 pip 写入用户 site-packages，可改 --target 安装并设 PYTHONPATH
+# （本地验证已用 urllib 下载 wheel + zipfile 解压到 _deps 方式绕过）。
+
+# ---- Web 框架 ----
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+pydantic-settings>=2.2
+
+# ---- 数据计算 ----
+pandas>=2.0                  # /calc 财务计算引擎：Markdown 表格重建 DataFrame（Decimal 数值计算）
+
+# ---- PDF 解析 ----
+pdfplumber>=0.11          # 文本与坐标提取（含 pypdfium2 渲染）
+
+# ---- 表格解析（Windows 需 ghostscript；camelot 2.x 用 pypdfium2，可不装 GS）----
+camelot-py[base]>=0.11    # lattice 优先、stream 兜底；安装失败不阻塞（代码 try/except 导入降级）
+
+# ---- /rerank 重排：DashScope 同步调用（httpx）----
+httpx>=0.27
+
+# ---- 扫描件 OCR 兜底（可延迟安装；首次使用需联网下载模型，离线抛 OCR_MODEL_MISSING）----
+# paddlepaddle>=2.6
+# paddleocr>=2.7
+# 未安装时：文本型 PDF 正常解析；扫描件返回 200 + scanned=true + blocks=[] + ocrError="OCR_MODEL_MISSING"

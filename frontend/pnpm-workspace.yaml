@@ -1,0 +1,8 @@
+packages:
+  - "packages/*"
+# pnpm 11 将安装相关设置从 .npmrc 迁移至 pnpm-workspace.yaml
+# 保留原 .npmrc 中 shamefully-hoist=true 的语义：全量提升依赖，供 src 直接 import 传递依赖（如 axios/@unocss/core）
+hoistPattern:
+  - "*"
+publicHoistPattern:
+  - "*"

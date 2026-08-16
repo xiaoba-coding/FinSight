@@ -1,0 +1,150 @@
+{
+  "meta": {
+    "module": "qa",
+    "generated_at": "20260814-211330",
+    "params": {
+      "deepseek_model": "deepseek-chat",
+      "deepseek_base_url": "https://api.deepseek.com/v1",
+      "few_shot": 1,
+      "temperature": 0.0,
+      "max_tokens": 600,
+      "em_rel_tol": 0.0001,
+      "em_abs_tol": 0.01
+    },
+    "note": "EM 分母=全体样本；执行成功率=可执行样本（合法程序并调用 calc）中执行成功占比；% 答案 gold 已 ÷100（prepare_datasets 清洗），calc 返回 unit=% 时 pred 同步 ÷100。DeepSeek key 读取自 application.yml deepseek.api.key。"
+  },
+  "summary": {
+    "total": 3,
+    "em_count": 2,
+    "em_rate": 0.6666666666666666,
+    "attempted": 3,
+    "exec_ok": 2,
+    "exec_rate": 0.6666666666666666,
+    "failure_breakdown": {
+      "calc_semantic_error": 1,
+      "em_ok": 2
+    }
+  },
+  "per_sample": [
+    {
+      "id": "C/2017/page_328.pdf-1",
+      "question": "what was the percentage cumulative total return for the five year period ended 31-dec-2017 of citi common stock?",
+      "gold_raw": "93.5%",
+      "gold": 0.935,
+      "gold_pct": true,
+      "status": "calc_semantic_error",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "31-dec-2017",
+          "period": "citi"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "31-dec-2012",
+          "period": "citi"
+        },
+        {
+          "op": "div",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        },
+        {
+          "op": "sub",
+          "a": {
+            "ref": 2
+          },
+          "b": {
+            "lit": 1
+          }
+        },
+        {
+          "op": "mul",
+          "a": {
+            "ref": 3
+          },
+          "b": {
+            "lit": 100
+          }
+        }
+      ],
+      "pred": null,
+      "unit": null,
+      "message": "单位不一致：31-dec-2017 / 31-dec-2012（倍）与 常数（）不能相减"
+    },
+    {
+      "id": "DVN/2007/page_58.pdf-2",
+      "question": "what percentage of the total oil and gas mmboe comes from canada?",
+      "gold_raw": "24.69%",
+      "gold": 0.2469,
+      "gold_pct": true,
+      "status": "em_ok",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "canada",
+          "period": "total ( mmboe )"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "total",
+          "period": "total ( mmboe )"
+        },
+        {
+          "op": "div",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        }
+      ],
+      "pred": 0.24691358024691357,
+      "unit": "倍",
+      "message": ""
+    },
+    {
+      "id": "V/2008/page_17.pdf-1",
+      "question": "what is the average payment volume per transaction for american express?",
+      "gold_raw": "127.40",
+      "gold": 127.4,
+      "gold_pct": false,
+      "status": "em_ok",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "american express",
+          "period": "payments volume ( billions )"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "american express",
+          "period": "total transactions ( billions )"
+        },
+        {
+          "op": "div",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        }
+      ],
+      "pred": 127.4,
+      "unit": "倍",
+      "message": ""
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+# 本地验证产物（非交付物）
+_deps/
+.tmp/
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# 本地环境变量（含 API Key，禁止提交）
+.env

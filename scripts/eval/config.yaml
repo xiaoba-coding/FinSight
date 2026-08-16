@@ -1,0 +1,67 @@
+# =============================================================================
+# FinSight RAG M4 三级评测管线 共享配置（scripts/eval/config.yaml）
+# 说明：本文件为评测脚本的唯一直读参数源（prepare/eval_parse/eval_retrieval/
+#       eval_e2e/run_eval.sh 共用）；所有路径使用 Windows 绝对路径或相对脚本目录
+#       解析，端口/凭据与已就绪系统实测一致。
+# =============================================================================
+
+# ---- 服务地址 ---------------------------------------------------------------
+backend:
+  base_url: "http://localhost:8081"          # Spring Boot 后端
+  login_path: "/api/v1/users/login"          # 登录接口（POST JSON）
+  search_path: "/api/v1/search/hybrid"       # 混合检索接口（GET）
+  username: "finsight_test"                  # 评测账号（实测可登录）
+  password: "Test123456"
+
+python_parse:
+  base_url: "http://127.0.0.1:8801"         # Python 解析/计算微服务
+  parse_path: "/parse"                       # 解析接口（POST {filePath, language}）
+  calc_path: "/calc"                         # 计算接口（POST {program, tables}）
+  parse_timeout: 300                         # 单份 PDF 解析超时（秒），实测 <120s
+
+# ---- DeepSeek（key 从 application.yml 的 deepseek.api 块读取，此处仅记录读取路径）--
+deepseek:
+  config_path: "src/main/resources/application.yml"   # 相对项目根目录
+  chat_completions: "/chat/completions"               # 相对 base url 的补全路径
+
+# ---- 数据路径（相对项目根目录） ----------------------------------------------
+data:
+  project_root: ""                            # 留空=自动探测（scripts/eval 上一级，见 common.py project_path）；Windows 也可填绝对路径
+  finar_dev: "data/FinAR-Bench/dev.txt"               # FinAR-Bench dev 集（10 家）
+  finar_pdf_dir: "data/FinAR-Bench/pdf_data/pdf_data" # PDF 实际目录（file_path 取 basename）
+  finqa_dev: "data/FinQA-main/FinQA-main/dataset/dev.json"  # FinQA dev 集（883 条）
+
+# ---- 评测输出目录（相对项目根目录） -------------------------------------------
+output:
+  datasets_dir: "scripts/eval/datasets"      # 数据集缓存 JSON
+  parse_dir: "docs/eval/parse"               # 解析评测报告
+  retrieval_dir: "docs/eval/retrieval"       # 检索评测报告
+  qa_dir: "docs/eval/qa"                     # 问答评测报告
+  finar_dir: "docs/eval/finar"               # FinAR-Bench 评测报告（indicator/reasoning/抽取）
+  summary_dir: "docs/eval"                   # 汇总报告（report-YYYYMMDD.md）
+  logs_dir: "scripts/eval/logs"              # run_eval.sh 步骤失败日志
+
+# ---- 解析评测参数 -------------------------------------------------------------
+parse_eval:
+  row_lcs_threshold: 0.6      # 行对齐阈值：指标名归一化后最长公共子串占比 > 0.6 视为同行
+  year_regex: "20\\d{2}"      # 列对齐：从表头提取年份
+  min_table_overlap: 3        # 解析块归属某 GT 表类型的最少匹配行数
+  page_recall: true           # 是否计算页文本召回（需 pypdf，已装）
+  max_workers: 4              # 并发解析 PDF 数
+
+# ---- 检索评测参数 ---------------------------------------------------------------
+retrieval_eval:
+  top_k: 10                   # 每路检索条数（Recall@5/10、NDCG@10 均取自该列表）
+  rerank_paths:               # 新旧两路：false=旧路（无 rerank 混合检索），true=新路（规则粗排+rerank 精排）
+    - false
+    - true
+  empty_ratio_alert: 0.20     # 空结果占比 > 20% 告警阈值
+  max_workers: 4              # 查询并发数
+
+# ---- 问答评测参数 -----------------------------------------------------------------
+qa_eval:
+  em_rel_tol: 0.0001          # 数值 EM 相对容差（|pred-gold| <= rel*|gold| + abs）
+  em_abs_tol: 0.01            # 数值 EM 绝对容差
+  max_workers: 2              # DeepSeek/calc 并发数（LLM 限流保守）
+  deepseek_max_tokens: 600    # NL2Program 生成上限
+  deepseek_temperature: 0.0   # 确定性生成

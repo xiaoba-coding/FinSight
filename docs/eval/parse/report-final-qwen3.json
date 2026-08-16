@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "module": "parse",
+    "generated_at": "20260815-202335",
+    "params": {
+      "row_lcs_threshold": 0.6,
+      "min_table_overlap": 3,
+      "page_recall": true
+    },
+    "note": "表格还原F1按行对齐（LCS>0.6）；单元格正确率=正确格/可比格（缺失格另计覆盖率）；页文本召回=解析pageNo数/pypdf物理页数。"
+  },
+  "summary": {
+    "companies": 10,
+    "companies_ok": 0,
+    "f1": null,
+    "precision": null,
+    "recall": null,
+    "cell_accuracy": null,
+    "cell_coverage": null,
+    "page_recall": null,
+    "page_recall_n": 0,
+    "exemption_count": 10
+  },
+  "per_company": [
+    {
+      "company_code": "600225.SH",
+      "company": "*ST卓朗",
+      "pdf_path": "E:\\ai_test\\PaiSmart-main\\data\\FinAR-Bench\\pdf_data\\pdf_data\\600225.pdf",
+      "parse_ok": false,
+      "tables": {},
+      "page_recall": null,
+      "exemptions": [
+        {
+          "company_code": "600225.SH",
+          "reason": "解析调用失败: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"
+        }
+      ]
+    },
+    {
+      "company_code": "600569.SH",
+      "company": "安阳钢铁",
+      "pdf_path": "E:\\ai_test\\PaiSmart-main\\data\\FinAR-Bench\\pdf_data\\pdf_data\\600569.pdf",
+      "parse_ok": false,
+      "tables": {},
+      "page_recall": null,
+      "exemptions": [
+        {
+          "company_code": "600569.SH",
+          "reason": "解析调用失败: [WinError 10054] 远程主机强迫关闭了一个现有的连接。"
+        }
+      ]
+    },
+    {
+      "company_code": "600626.SH",
+      "company": "申达股份",
+      "pdf_path": "E:\\ai_test\\PaiSmart-main\\data\\FinAR-Bench\\pdf_data\\pdf_data\\600626.pdf",
+      "parse_ok": false,
+      "tables": {},
+      "page_recall": null,
+      "exemptions": [
+        {
+          "company_code": "600626.SH",
+          "reason": "解析调用失败: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"
+        }
+      ]
+    },
+    {
+      "company_code": "600933.SH",
+      "company": "爱柯迪",
+      "pdf_path": "E:\\ai_test\\PaiSmart-main\\data\\FinAR-Bench\\pdf_data\\pdf_data\\600933.pdf",
+      "parse_ok": false,
+      "tables": {},
+      "page_recall": null,
+      "exemptions": [
+        {
+          "company_code": "600933.SH",
+          "reason": "解析调用失败: [WinError 10054] 远程主机强迫关闭了一个现有的连接。"
+        }
+      ]
+    },
+    {
+      "company_code": "603201.SH",
+      "company": "常润股份",
+      "pdf_path": "E:\\ai_test\\PaiSmart-main\\data\\FinAR-Bench\\pdf_data\\pdf_data\\603201.pdf",
+      "parse_ok": false,
+      "tables": {},
+      "page_recall": null,
+      "exemptions": [
+        {
+          "company_code": "603201.SH",
+          "reason": "解析调用失败: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"
+        }
+      ]
+    },
+    {
+      "company_code": "603228.SH",
+      "company": "景旺电子",
+      "pdf_path": "E:\\ai_test\\PaiSmart-main\\data\\FinAR-Bench\\pdf_data\\pdf_data\\603228.pdf",
+      "parse_ok": false,
+      "tables": {},
+      "page_recall": null,
+      "exemptions": [
+        {
+          "company_code": "603228.SH",
+          "reason": "解析调用失败: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"
+        }
+      ]
+    },
+    {
+      "company_code": "603313.SH",
+      "company": "梦百合",
+      "pdf_path": "E:\\ai_test\\PaiSmart-main\\data\\FinAR-Bench\\pdf_data\\pdf_data\\603313.pdf",
+      "parse_ok": false,
+      "tables": {},
+      "page_recall": null,
+      "exemptions": [
+        {
+          "company_code": "603313.SH",
+          "reason": "解析调用失败: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"
+        }
+      ]
+    },
+    {
+      "company_code": "603316.SH",
+      "company": "诚邦股份",
+      "pdf_path": "E:\\ai_test\\PaiSmart-main\\data\\FinAR-Bench\\pdf_data\\pdf_data\\603316.pdf",
+      "parse_ok": false,
+      "tables": {},
+      "page_recall": null,
+      "exemptions": [
+        {
+          "company_code": "603316.SH",
+          "reason": "解析调用失败: [WinError 10061] 由于目标计算机积极拒绝，无法连接。"
+        }
+      ]
+    },
+    {
+      "company_code": "603421.SH",
+      "company": "鼎信通讯",
+      "pdf_path": "E:\\ai_test\\PaiSmart-main\\data\\FinAR-Bench\\pdf_data\\pdf_data\\603421.pdf",
+      "parse_ok": false,
+      "tables": {},
+      "page_recall": null,
+      "exemptions": [
+        {
+          "company_code": "603421.SH",
+          "reason": "解析调用失败: [WinError 10054] 远程主机强迫关闭了一个现有的连接。"
+        }
+      ]
+    },
+    {
+      "company_code": "603707.SH",
+      "company": "健友股份",
+      "pdf_path": "E:\\ai_test\\PaiSmart-main\\data\\FinAR-Bench\\pdf_data\\pdf_data\\603707.pdf",
+      "parse_ok": false,
+      "tables": {},
+      "page_recall": null,
+      "exemptions": [
+        {
+          "company_code": "603707.SH",
+          "reason": "解析调用失败: [WinError 10054] 远程主机强迫关闭了一个现有的连接。"
+        }
+      ]
+    }
+  ]
+}

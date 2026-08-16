@@ -1,0 +1,767 @@
+{
+  "meta": {
+    "module": "qa",
+    "generated_at": "20260814-211556",
+    "params": {
+      "deepseek_model": "deepseek-chat",
+      "deepseek_base_url": "https://api.deepseek.com/v1",
+      "few_shot": 1,
+      "temperature": 0.0,
+      "max_tokens": 600,
+      "em_rel_tol": 0.0001,
+      "em_abs_tol": 0.01
+    },
+    "note": "EM 分母=全体样本；执行成功率=可执行样本（合法程序并调用 calc）中执行成功占比；% 答案 gold 已 ÷100（prepare_datasets 清洗），calc 返回 unit=% 时 pred 同步 ÷100。DeepSeek key 读取自 application.yml deepseek.api.key。"
+  },
+  "summary": {
+    "total": 20,
+    "em_count": 13,
+    "em_rate": 0.65,
+    "attempted": 20,
+    "exec_ok": 16,
+    "exec_rate": 0.8,
+    "failure_breakdown": {
+      "calc_semantic_error": 4,
+      "em_mismatch": 3,
+      "em_ok": 13
+    }
+  },
+  "per_sample": [
+    {
+      "id": "AAPL/2004/page_36.pdf-2",
+      "question": "what was the gross margin decline in fiscal 2004 from 2003?",
+      "gold_raw": ".2",
+      "gold": 0.2,
+      "gold_pct": false,
+      "status": "calc_semantic_error",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "gross margin percentage",
+          "period": "2004"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "gross margin percentage",
+          "period": "2003"
+        },
+        {
+          "op": "sub",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        }
+      ],
+      "pred": null,
+      "unit": null,
+      "message": "行「gross margin percentage」在期间「2004」无有效数值（原值 '27.3% ( 27.3 % )'）"
+    },
+    {
+      "id": "ABMD/2006/page_75.pdf-1",
+      "question": "what is the decline from current future minimum lease payments and the following years expected obligation?\\\\n",
+      "gold_raw": "25%",
+      "gold": 0.25,
+      "gold_pct": true,
+      "status": "em_mismatch",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "total future minimum lease payments",
+          "period": "operating leases"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "2007",
+          "period": "operating leases"
+        },
+        {
+          "op": "sub",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        }
+      ],
+      "pred": 3116.0,
+      "unit": "元",
+      "message": ""
+    },
+    {
+      "id": "AMAT/2013/page_18.pdf-2",
+      "question": "what is the applied 2019s net sales in 2018 , ( in billions ) ?",
+      "gold_raw": "7.22",
+      "gold": 7.22,
+      "gold_pct": false,
+      "status": "calc_semantic_error",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "total",
+          "period": "2013"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "total",
+          "period": "2012"
+        },
+        {
+          "op": "div",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        }
+      ],
+      "pred": null,
+      "unit": null,
+      "message": "行「total」在期间「2012」无有效数值（原值 '100% ( 100 % )'）"
+    },
+    {
+      "id": "AOS/2004/page_11.pdf-2",
+      "question": "what percentage of total aggregate contractual obligations is due to purchase obligationst?",
+      "gold_raw": "34%",
+      "gold": 0.34,
+      "gold_pct": true,
+      "status": "em_ok",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "purchase obligations",
+          "period": "( dollars in millions ) total"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "total",
+          "period": "( dollars in millions ) total"
+        },
+        {
+          "op": "div",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        }
+      ],
+      "pred": 0.34011126031076155,
+      "unit": "倍",
+      "message": ""
+    },
+    {
+      "id": "C/2010/page_223.pdf-3",
+      "question": "in 2010 what was the percentage change of the carrying amount of loan receivable net of the allowance",
+      "gold_raw": "-52.5%",
+      "gold": -0.525,
+      "gold_pct": true,
+      "status": "em_mismatch",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "beginning balance",
+          "period": "carrying amount of loan receivable"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "balance at december 31 2010 ( 2 )",
+          "period": "carrying amount of loan receivable"
+        },
+        {
+          "op": "sub",
+          "a": {
+            "ref": 1
+          },
+          "b": {
+            "ref": 0
+          }
+        },
+        {
+          "op": "div",
+          "a": {
+            "ref": 2
+          },
+          "b": {
+            "ref": 0
+          }
+        },
+        {
+          "op": "mul",
+          "a": {
+            "ref": 3
+          },
+          "b": {
+            "lit": 100
+          }
+        }
+      ],
+      "pred": -49.02173913043478,
+      "unit": "",
+      "message": ""
+    },
+    {
+      "id": "C/2017/page_328.pdf-1",
+      "question": "what was the percentage cumulative total return for the five year period ended 31-dec-2017 of citi common stock?",
+      "gold_raw": "93.5%",
+      "gold": 0.935,
+      "gold_pct": true,
+      "status": "calc_semantic_error",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "31-dec-2017",
+          "period": "citi"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "31-dec-2012",
+          "period": "citi"
+        },
+        {
+          "op": "div",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        },
+        {
+          "op": "unit_convert",
+          "a": {
+            "ref": 2
+          },
+          "from": "ratio",
+          "to": "percent"
+        }
+      ],
+      "pred": null,
+      "unit": null,
+      "message": "单位换算失败：单位「倍」不支持换算"
+    },
+    {
+      "id": "CME/2017/page_97.pdf-5",
+      "question": "what was the increase in class a common stock issued and outstanding between years , in thousands?",
+      "gold_raw": "995",
+      "gold": 995.0,
+      "gold_pct": false,
+      "status": "em_ok",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "class a common stock issued and outstanding",
+          "period": "december 31 , 2017"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "class a common stock issued and outstanding",
+          "period": "december 31 , 2016"
+        },
+        {
+          "op": "sub",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        }
+      ],
+      "pred": 995.0,
+      "unit": "元",
+      "message": ""
+    },
+    {
+      "id": "DVN/2007/page_58.pdf-2",
+      "question": "what percentage of the total oil and gas mmboe comes from canada?",
+      "gold_raw": "24.69%",
+      "gold": 0.2469,
+      "gold_pct": true,
+      "status": "em_ok",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "canada",
+          "period": "total ( mmboe )"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "total",
+          "period": "total ( mmboe )"
+        },
+        {
+          "op": "div",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        }
+      ],
+      "pred": 0.24691358024691357,
+      "unit": "倍",
+      "message": ""
+    },
+    {
+      "id": "ETR/2004/page_213.pdf-2",
+      "question": "what are the deferred fuel cost revisions as a percentage of the increase in fuel cost recovery revenues?",
+      "gold_raw": "60.3%",
+      "gold": 0.603,
+      "gold_pct": true,
+      "status": "em_mismatch",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "deferred fuel cost revisions",
+          "period": "( in millions )"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "2003 net revenue",
+          "period": "( in millions )"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "2002 net revenue",
+          "period": "( in millions )"
+        },
+        {
+          "op": "sub",
+          "a": {
+            "ref": 1
+          },
+          "b": {
+            "ref": 2
+          }
+        },
+        {
+          "op": "div",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 3
+          }
+        }
+      ],
+      "pred": 1.1633858267716535,
+      "unit": "倍",
+      "message": ""
+    },
+    {
+      "id": "ETR/2011/page_341.pdf-3",
+      "question": "in 2010 what was the net change in net revenue in millions",
+      "gold_raw": "18.6",
+      "gold": 18.6,
+      "gold_pct": false,
+      "status": "em_ok",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "2010 net revenue",
+          "period": "amount ( in millions )"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "2009 net revenue",
+          "period": "amount ( in millions )"
+        },
+        {
+          "op": "sub",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        }
+      ],
+      "pred": 18.6,
+      "unit": "元",
+      "message": ""
+    },
+    {
+      "id": "JPM/2008/page_85.pdf-3",
+      "question": "what was jpmorgan chase & co's common equity tier 1 ( cet1 ) ratio in 2008?",
+      "gold_raw": "10.94%",
+      "gold": 0.1094,
+      "gold_pct": true,
+      "status": "em_ok",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "total tier 1capital ( a )",
+          "period": "2008"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "risk-weighted assets",
+          "period": "2008"
+        },
+        {
+          "op": "div",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        }
+      ],
+      "pred": 0.1093504325281061,
+      "unit": "倍",
+      "message": ""
+    },
+    {
+      "id": "LMT/2013/page_74.pdf-4",
+      "question": "what was the change in the weighted average common shares outstanding for diluted computations from 2012 to 2013 , in millions?",
+      "gold_raw": "-1.9",
+      "gold": -1.9,
+      "gold_pct": false,
+      "status": "em_ok",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "weighted average common shares outstanding for diluted computations",
+          "period": "2013"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "weighted average common shares outstanding for diluted computations",
+          "period": "2012"
+        },
+        {
+          "op": "sub",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        }
+      ],
+      "pred": -1.9,
+      "unit": "元",
+      "message": ""
+    },
+    {
+      "id": "MRO/2007/page_149.pdf-2",
+      "question": "if current development costs increased in 2008 as much as in 2007 , what would the 2008 total be , in millions?",
+      "gold_raw": "2057",
+      "gold": 2057.0,
+      "gold_pct": false,
+      "status": "em_ok",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "development costs incurred during the period",
+          "period": "2007"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "development costs incurred during the period",
+          "period": "2006"
+        },
+        {
+          "op": "sub",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "development costs incurred during the period",
+          "period": "2007"
+        },
+        {
+          "op": "add",
+          "a": {
+            "ref": 2
+          },
+          "b": {
+            "ref": 3
+          }
+        }
+      ],
+      "pred": 2057.0,
+      "unit": "元",
+      "message": ""
+    },
+    {
+      "id": "MSI/2006/page_61.pdf-3",
+      "question": "what was the percent of the total long-term debt obligations that was due after 2011",
+      "gold_raw": "35.1%",
+      "gold": 0.35100000000000003,
+      "gold_pct": true,
+      "status": "em_ok",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "long-term debt obligations",
+          "period": "payments due by period ( 1 ) total"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "long-term debt obligations",
+          "period": "payments due by period ( 1 ) thereafter"
+        },
+        {
+          "op": "div",
+          "a": {
+            "ref": 1
+          },
+          "b": {
+            "ref": 0
+          }
+        }
+      ],
+      "pred": 0.35099177552007743,
+      "unit": "倍",
+      "message": ""
+    },
+    {
+      "id": "PKG/2009/page_65.pdf-4",
+      "question": "what percentage of total purchase commitments are due after 2014?",
+      "gold_raw": "56%",
+      "gold": 0.56,
+      "gold_pct": true,
+      "status": "em_ok",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "total",
+          "period": "( in thousands )"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "thereafter",
+          "period": "( in thousands )"
+        },
+        {
+          "op": "div",
+          "a": {
+            "ref": 1
+          },
+          "b": {
+            "ref": 0
+          }
+        }
+      ],
+      "pred": 0.561967154267253,
+      "unit": "倍",
+      "message": ""
+    },
+    {
+      "id": "PM/2017/page_38.pdf-1",
+      "question": "what was the change in millions of operating income from 2016 to 2017?",
+      "gold_raw": "688",
+      "gold": 688.0,
+      "gold_pct": false,
+      "status": "em_ok",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "operating income",
+          "period": "for the years ended december 31 , 2017"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "operating income",
+          "period": "for the years ended december 31 , 2016"
+        },
+        {
+          "op": "sub",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        }
+      ],
+      "pred": 688.0,
+      "unit": "元",
+      "message": ""
+    },
+    {
+      "id": "PNC/2013/page_207.pdf-1",
+      "question": "at the end of 2014 , the notional value of derivatives designated as hedging instruments under gaap was what percent of the fair value?",
+      "gold_raw": "3044%",
+      "gold": 30.44,
+      "gold_pct": true,
+      "status": "em_ok",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "derivatives designated as hedging instruments under gaap",
+          "period": "december 31 2013 notional/contractamount"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "derivatives designated as hedging instruments under gaap",
+          "period": "december 31 2013 assetfairvalue ( a )"
+        },
+        {
+          "op": "div",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        }
+      ],
+      "pred": 30.443229604709842,
+      "unit": "倍",
+      "message": ""
+    },
+    {
+      "id": "PNC/2013/page_62.pdf-2",
+      "question": "in millions what was total residential mortgages balance for 2013 and 2012?",
+      "gold_raw": "3576",
+      "gold": 3576.0,
+      "gold_pct": false,
+      "status": "em_ok",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "total residential mortgages",
+          "period": "december 312013"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "total residential mortgages",
+          "period": "december 312012"
+        },
+        {
+          "op": "add",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        }
+      ],
+      "pred": 3576.0,
+      "unit": "元",
+      "message": ""
+    },
+    {
+      "id": "STT/2011/page_83.pdf-1",
+      "question": "in 2011 what was the amount of tax related to the unrealized losses reclassifications totaled $ 303 million , or $ 189 million after-tax,",
+      "gold_raw": "114",
+      "gold": 114.0,
+      "gold_pct": false,
+      "status": "calc_semantic_error",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "net unrealized loss pre-tax",
+          "period": "2011"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "net unrealized loss after-tax",
+          "period": "2011"
+        },
+        {
+          "op": "sub",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        }
+      ],
+      "pred": null,
+      "unit": null,
+      "message": "行「net unrealized loss pre-tax」在期间「2011」无有效数值（原值 '-181(181)'）"
+    },
+    {
+      "id": "V/2008/page_17.pdf-1",
+      "question": "what is the average payment volume per transaction for american express?",
+      "gold_raw": "127.40",
+      "gold": 127.4,
+      "gold_pct": false,
+      "status": "em_ok",
+      "program": [
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "american express",
+          "period": "payments volume ( billions )"
+        },
+        {
+          "op": "lookup",
+          "table": "t1",
+          "row": "american express",
+          "period": "total transactions ( billions )"
+        },
+        {
+          "op": "div",
+          "a": {
+            "ref": 0
+          },
+          "b": {
+            "ref": 1
+          }
+        }
+      ],
+      "pred": 127.4,
+      "unit": "倍",
+      "message": ""
+    }
+  ]
+}

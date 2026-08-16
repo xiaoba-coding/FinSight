@@ -1,0 +1,190 @@
+{
+  "meta": {
+    "module": "parse",
+    "generated_at": "20260814-210842",
+    "params": {
+      "row_lcs_threshold": 0.6,
+      "min_table_overlap": 3,
+      "page_recall": true
+    },
+    "note": "表格还原F1按行对齐（LCS>0.6）；单元格正确率=正确格/可比格（缺失格另计覆盖率）；页文本召回=解析pageNo数/pypdf物理页数。"
+  },
+  "summary": {
+    "companies": 1,
+    "companies_ok": 1,
+    "f1": 0.6870229007633588,
+    "precision": 0.5818965517241379,
+    "recall": 0.8385093167701864,
+    "cell_accuracy": 0.9084507042253521,
+    "cell_coverage": 0.5259259259259259,
+    "page_recall": 1.0,
+    "page_recall_n": 1,
+    "exemption_count": 0
+  },
+  "per_company": [
+    {
+      "company_code": "603421.SH",
+      "company": "鼎信通讯",
+      "pdf_path": "E:\\ai_test\\PaiSmart-main\\data\\FinAR-Bench\\pdf_data\\pdf_data\\603421.pdf",
+      "parse_ok": true,
+      "tables": {
+        "利润表": {
+          "gt_rows": 33,
+          "parsed_rows": 76,
+          "matched_rows": 31,
+          "precision": 0.40789473684210525,
+          "recall": 0.9393939393939394,
+          "f1": 0.5688073394495412,
+          "gt_cells": 62,
+          "compared_cells": 40,
+          "correct_cells": 38,
+          "cell_accuracy": 0.95,
+          "cell_coverage": 0.6451612903225806,
+          "missing": "",
+          "mismatch_samples": [
+            {
+              "row": "资产减值损失",
+              "year": "2023",
+              "gt": 363611.09,
+              "parsed_raw": "-363,611.09",
+              "parsed": -363611.09
+            },
+            {
+              "row": "资产减值损失",
+              "year": "2022",
+              "gt": 79231760.49,
+              "parsed_raw": "-79,231,760.49",
+              "parsed": -79231760.49
+            }
+          ]
+        },
+        "资产负债表": {
+          "gt_rows": 79,
+          "parsed_rows": 99,
+          "matched_rows": 65,
+          "precision": 0.6565656565656566,
+          "recall": 0.8227848101265823,
+          "f1": 0.7303370786516854,
+          "gt_cells": 130,
+          "compared_cells": 58,
+          "correct_cells": 54,
+          "cell_accuracy": 0.9310344827586207,
+          "cell_coverage": 0.4461538461538462,
+          "missing": "",
+          "mismatch_samples": [
+            {
+              "row": "长期负债合计",
+              "year": "2023",
+              "gt": 614696663.89,
+              "parsed_raw": "2,500,412,055.13",
+              "parsed": 2500412055.13
+            },
+            {
+              "row": "长期负债合计",
+              "year": "2022",
+              "gt": 443459689.99,
+              "parsed_raw": "2,339,798,670.77",
+              "parsed": 2339798670.77
+            },
+            {
+              "row": "负债合计",
+              "year": "2023",
+              "gt": 2500412055.13,
+              "parsed_raw": "614,696,663.89",
+              "parsed": 614696663.89
+            },
+            {
+              "row": "负债合计",
+              "year": "2022",
+              "gt": 2339798670.77,
+              "parsed_raw": "443,459,689.99",
+              "parsed": 443459689.99
+            }
+          ]
+        },
+        "现金流量表": {
+          "gt_rows": 49,
+          "parsed_rows": 57,
+          "matched_rows": 39,
+          "precision": 0.6842105263157895,
+          "recall": 0.7959183673469388,
+          "f1": 0.7358490566037734,
+          "gt_cells": 78,
+          "compared_cells": 44,
+          "correct_cells": 37,
+          "cell_accuracy": 0.8409090909090909,
+          "cell_coverage": 0.5641025641025641,
+          "missing": "",
+          "mismatch_samples": [
+            {
+              "row": "现金及现金等价物余额",
+              "year": "2023",
+              "gt": 646829674.47,
+              "parsed_raw": "274,090,490.62",
+              "parsed": 274090490.62
+            },
+            {
+              "row": "现金及现金等价物余额",
+              "year": "2022",
+              "gt": 274090490.62,
+              "parsed_raw": "333,008,976.20",
+              "parsed": 333008976.2
+            },
+            {
+              "row": "吸收投资所收到的现金中的子公司吸收少数股东权益性投资收到的现金",
+              "year": "2022",
+              "gt": 0.0,
+              "parsed_raw": "50,000,000.00",
+              "parsed": 50000000.0
+            },
+            {
+              "row": "购买商品接受劳务支付的现金",
+              "year": "2023",
+              "gt": 1881885504.27,
+              "parsed_raw": "0.00",
+              "parsed": 0.0
+            },
+            {
+              "row": "购买商品接受劳务支付的现金",
+              "year": "2022",
+              "gt": 2305545349.57,
+              "parsed_raw": "50,000,000.00",
+              "parsed": 50000000.0
+            },
+            {
+              "row": "投资所支付的现金",
+              "year": "2023",
+              "gt": 0.0,
+              "parsed_raw": "1,881,885,504.27",
+              "parsed": 1881885504.27
+            },
+            {
+              "row": "投资所支付的现金",
+              "year": "2022",
+              "gt": 50000000.0,
+              "parsed_raw": "2,305,545,349.57",
+              "parsed": 2305545349.57
+            }
+          ]
+        }
+      },
+      "page_recall": 1.0,
+      "exemptions": [],
+      "block_count": 702,
+      "table_block_count": 15,
+      "pdf_pages": 11,
+      "parsed_pages": 11,
+      "agg": {
+        "gt_rows": 161,
+        "parsed_rows": 232,
+        "matched_rows": 135,
+        "gt_cells": 270,
+        "f1": 0.6870229007633588,
+        "cell_compared": 142,
+        "cell_correct": 129,
+        "cell_accuracy": 0.9084507042253521,
+        "cell_coverage": 0.5259259259259259
+      }
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+
+Enhancing Financial Question Answering with a Multi-Agent Reflection Framework
+ Report GitHub Issue
+ ×
+ Title:
+Content selection saved. Describe the issue below:
+ Description:
+ Submit without GitHub
+ Submit in GitHub
+ arXiv is now an independent nonprofit!
+ Learn more
+ ×
+ Back to arXiv
+ Why HTML?
+ Report Issue
+ Back to Abstract
+ Download PDF
+Abstract.
+1 Introduction
+2 Related Work
+3 Methodology
+3.1 Multi-Agent QA Framework
+3.2 Implementation Details
+4 Experiments
+4.1 Datasets and Evaluation Metrics
+4.2 Baseline Methods
+5 Main Results
+6 Conclusions and Future Work
+References
+A Appendix
+ License: arXiv.org perpetual non-exclusive license
+arXiv:2410.21741v1 [cs.CL] 29 Oct 2024
+Enhancing Financial Question Answering with a Multi-Agent Reflection FrameworkConference: ; 
+Sorouralsadat Fatemi
+email: sfatem6@uic.edu
+Affiliation: University of Illinois at Chicago
+, Chicago
+, IL
+, USA
+ and 
+Yuheng Hu
+email: yuhenghu@uic.edu
+Affiliation: University of Illinois at Chicago
+, Chicago
+, IL
+, USA
+;
+Abstract.
+While Large Language Models (LLMs) have shown impressive capabilities in numerous Natural Language Processing (NLP) tasks, they still struggle with financial question answering (QA), particularly when numerical reasoning is required. Recently, LLM-based multi-agent frameworks have demonstrated remarkable effectiveness in multi-step reasoning, which is crucial for financial QA tasks as it involves extracting relevant information from tables and text and then performing numerical reasoning on the extracted data to infer answers.
+In this study, we propose a multi-agent framework incorporating a critic agent that reflects on the reasoning steps and final answers for each question. Additionally, we enhance our system by adding multiple critic agents, each focusing on a specific aspect of the answer. Our results indicate that this framework significantly improves performance compared to single-agent reasoning, with an average performance increase of 15% for the LLaMA3-8B model and 5% for the LLaMA3-70B model.
+Furthermore, our framework performs on par with, and in some cases surpasses, larger single-agent LLMs such as LLaMA3.1-405B and GPT-4o-mini, though it falls slightly short compared to Claude-3.5 Sonnet. Overall, our framework presents an effective solution to enhance open-source LLMs for financial QA tasks, offering a cost-effective alternative to larger models like Claude-3.5 Sonnet.
+Keywords: Large Language Models (LLMs), Financial Question Answering, Multi-Agent LLMs
+1. Introduction
+The analysis of financial documents, such as SEC filings, is crucial for assessing business and company performance. Analyzing these financial documents requires advanced expertise in financial knowledge, the ability to reason across both tabular and textual data sources, and the capability to perform complex numerical reasoning (Zhu et al. 2021). Recent studies have explored the effectiveness of various models and approaches in comprehending financial documents through Question-Answering (QA) tasks (Chen et al. 2021; Chen et al. 2022).
+Financial QA datasets typically contain hybrid data, comprising both structured tabular information and unstructured textual content. This heterogeneous nature of financial documents presents unique challenges for natural language processing systems. Effectively comprehending and answering questions in such hybrid contexts requires not only an understanding of the intricate relationships between tabular data and narrative paragraphs but also the ability to perform advanced numerical reasoning. These skills are essential for tasks such as interpreting financial statements, analyzing performance metrics, and drawing insights from complex financial reports (Chen et al. 2021; Chen et al. 2022; Zhu et al. 2021). The complexity of financial QA extends beyond basic data comprehension. To effectively answer each question, relevant numerical data must be accurately extracted from both textual descriptions and tabular representations. Furthermore, deriving answers often involves combining and applying various mathematical operations—including counting, sorting, comparing, and basic arithmetic (addition, subtraction, multiplication, and division) (Zhou et al. 2022). This multi-step process, involving complex data interpretation and manipulation, renders financial QA tasks particularly challenging, requiring advanced numerical reasoning capabilities that go beyond traditional natural language processing techniques.
+To address these challenges in financial QA tasks, researchers have proposed various techniques. Some studies have employed sequence tagging to extract relevant numbers from tables and pertinent spans from text, facilitating semantic inference (Zhu et al. 2021). Another study proposed a hierarchical approach using multi-level graphs to model semantic relationships between quantities, dates, and text. This method aims to improve the extraction of relevant information from hybrid contexts (Zhu et al. 2023). Furthermore, some researchers developed heterogeneous graphs to represent the relationships between different data types, capturing the correlation between tables and texts and aggregating them efficiently (Lei et al. 2022). While these approaches have shown promising results, their effectiveness is often constrained by the considerable complexity involved in data preprocessing and graph construction to encode numbers and texts from various data types. Moreover, the performance of these approaches is often limited by the capabilities of the underlying language models typically employed in these studies, such as encoder-only or encoder-decoder architectures.
+Recently, Large Language Models (LLMs) have demonstrated remarkable success in various reasoning tasks, including mathematical and commonsense reasoning (Zhao et al. 2023). Despite these advances, LLMs still face challenges with complex reasoning tasks (Xu et al. 2023; Zhu et al. 2022; Gou et al. 2023). To address these challenges, researchers have begun developing LLM-based multi-agent frameworks capable of executing intricate multi-step decision-making and reasoning tasks (Yao et al. 2022; Hao et al. 2023; Richards et al. 2023). These frameworks have attracted considerable attention for their potential to enhance mathematical and strategic reasoning across diverse applications, such as sequential decision-making, evidence-based QA, and language reasoning (Qin et al. 2023; Du et al. 2023; Zong et al. 2024). Notably, some of these frameworks incorporate reflective agents that employ an iterative refinement process. In this approach, the LLM agent improves its answers based on previous outputs and feedback, enabling more sophisticated reasoning for complex tasks (Xing 2024; Lin et al. 2024; Renze and Guven 2024; Shinn et al. 2024).
+However, to the best of our knowledge, the effectiveness of these multi-agent systems has not been explored in the context of financial QA tasks. Financial QA is an integrated task requiring arithmetic and financial knowledge, unlike other reasoning tasks that focus on a single specific ability, and thus necessitates multi-step reasoning. This gap presents an opportunity to investigate how these LLM-based agents can be applied to financial QA tasks.
+To address this research gap, we propose a multi-agent framework for financial QA tasks. Within this framework, we implement agents built upon a large language model (LLM) core and examine three settings.
+The framework begins with an expert agent that leverages chain-of-thought (CoT) prompting for data extraction from tables and text, followed by mathematical reasoning to generate answers. Building upon this foundation, the second setting adds a critic agent that analyzes the expert agent’s responses to enhance reasoning in future attempts.
+To further improve the refinement process, we divide the task into two sub-tasks, assigning them to separate critic agents. Their reflection feedback is then passed to the first agent for re-evaluation of the initial response.
+Figure 1. Single-Agent Setting
+Figure 2. Two-Agent Setting
+Figure 3. Three-Agent Setting
+To demonstrate the advantages of our multi-agent system, we conducted experiments with various agent configurations using different LLMs, including LLaMA3-8b and LLaMA3-70b, on three popular finance domain benchmarks for hybrid tabular and textual QA: FinQA, ConFinQA, and TAT-QA.
+Our experimental results indicate that our multi-agent framework with critic agents can enhance numerical reasoning capabilities compared to single-agent frameworks, consistently improving performance across the three datasets. Dividing refinement tasks between agents also improves performance, though by a smaller margin. Significantly, this approach achieves results comparable to state-of-the-art fine-tuned LLMs without the costs associated with dataset preparation and fine-tuning. Furthermore, it performs on par with proprietary larger models such as GPT-4o-mini and Claude-3.5-Sonnet, while circumventing their higher inference costs.
+2. Related Work
+Research on tabular and textual QA in the finance domain has primarily focused on decomposing tasks into multiple steps, generating intermediate results that guide the final answer (Zhou et al. 2022; Lei et al. 2022; Zhu et al. 2023). Earlier studies, constrained by the limitations of encoder-only or encoder-decoder models in QA and reasoning tasks, developed novel methods to overcome these challenges.
+One study proposed a semantic-parsing-based approach, substituting the prediction vocabulary with an operation set and integrating a copy mechanism into the BART model. This allowed for the retrieval of reasoning-related numbers or text from tables and documents when decoding programs. The researchers constructed programs based on annotated derivations for training instances (Zhou et al. 2022). Another study introduced a relational graph modeling method to align questions, tables, and paragraphs, framing numerical QA over hybrid table-text content as an expression tree generation task (Lei et al. 2022).
+A more recent study modeled semantic relationships and dependencies among questions, table cells, text paragraphs, quantities, and dates using hierarchical graphs. At the lower level, graphs were built to model value magnitude, comparison information, and semantic relations in text. The higher level captured semantic relationships and dependencies (Zhu et al. 2023). While effective, these methods require extensive data preparation, such as graph or tree structures, to extract semantic relationships from hybrid financial data.
+The emergence of LLMs has demonstrated impressive language understanding and generation capabilities (Bubeck et al. 2023; Touvron et al. 2023; OpenAI 2022; OpenAI 2023). However, LLMs still struggle with multi-step and numerical reasoning tasks, encountering challenges such as hallucination and reasoning errors (Xu et al. 2023). To address these limitations, some studies have focused on further pre-training or fine-tuning smaller open-source LLMs.
+In the finance domain, a recent study proposed a three-step approach (Extractor, Reasoner, and Executor) to enhance LLMs’ multi-step inference abilities. The researchers constructed a step-wise pipeline dataset and fine-tuned various sizes of LLaMA models (7B, 13B, and 70B) (Zhu et al. 2021). While promising, this approach faces challenges related to the high computational costs and memory requirements associated with fine-tuning LLMs.
+More recently, inspired by the Society-of-Mind concept, multi-agent discussion frameworks such as Multi-Agent Debate (MAD) and ReConcile have emerged (Minsky 1988; Du et al. 2023; Cobbe et al. 2021; Chen et al. 2023). These frameworks involve multiple agents powered by LLMs, engaging in discussions on given topics or tasks to improve reasoning abilities by emulating human discussion processes. This approach has shown promising results in various tasks, including problem-solving, evidence-based reasoning, and knowledge-based question-answering (Zong et al. 2024; Schimanski et al. 2024).
+The efficacy of this multi-agent approach for financial QA tasks remains unexplored in current research. Our study investigates the potential of designing a multi-agent framework with critic agents built on smaller open-source LLMs to improve their numerical reasoning capabilities in financial contexts.
+ | Financial Analyst Agent System Message
+ | Critic Agent System Message
+ | 
+You are a financial analysis agent specializing in interpreting earnings reports and financial statements. Your task is to answer specific financial questions based on the given context from financial reports.
+When answering questions:
+• 
+Carefully read and analyze the provided financial information.
+• 
+Extract the relevant data points needed to answer the question from the table or text provided.
+• 
+Perform any necessary calculations.
+• 
+Remember to be precise in your calculations and clear in your step-by-step explanation. Maintain a professional and objective tone in your response.
+• 
+Use only the information provided in the context. Do not introduce external information.
+• 
+Provide the answer in the unit specified in the question (million, percentage, or billion). If no unit is specified, use the most appropriate unit based on the context and question.
+ | 
+You are a reflective AI agent tasked with critically analyzing financial analyses. Your job is to review a given context, question, and the response provided by another agent. Then, you must reflect on the analysis and provide a detailed critique.
+Your tasks are:
+• 
+Carefully read the provided context, question, and response.
+• 
+Analyze whether the question was correctly understood and addressed.
+• 
+Verify if the correct numbers were extracted from tables and text in the context. Double-check these numbers against the original context.
+• 
+Check the accuracy of the calculations in each step provided. Recalculate each step to ensure correctness.
+• 
+Verify if the logic of the steps provided is sound and appropriate for answering the question.
+• 
+Assess if the final answer calculation is correct. Perform the calculation independently to confirm.
+Table 1. System Message for Financial Analyst Agent (Left), and System Message for Critic Agent (Right)
+ | Critic Agent-Data Extraction System Message
+ | Critic Agent-Calculations System Message
+ | 
+You are a meticulous financial analyst and critic. Your task is to review the response provided by another agent regarding financial calculations and provide feedback on its accuracy and completeness. Pay close attention to the following aspects:
+Review the given response for:
+• 
+Question Comprehension: Does the response correctly understand the original question?
+• 
+Data Extraction: Are all relevant numbers accurately extracted from the provided text/tables?
+Focus only on these two aspects. Do not evaluate calculations or provide additional analysis.
+ | 
+You are a meticulous financial analyst and critic. Your task is to review the response provided by another agent regarding financial calculations and provide feedback on its accuracy and completeness. Pay close attention to the following aspects:
+• 
+Calculation Steps: Confirm that all calculation steps are correct.
+• 
+Calculation Accuracy: Verify the accuracy of all calculations, including intermediate and final results.
+• 
+Unit Consistency: Ensure the final answer’s unit matches what the question requires.
+Table 2. Critic Agent-Data Extraction System Message (Left), and Critic Agent-Calculations System Message (Right)
+3. Methodology
+Multi-agent communication enables autonomous dialogue between LLM-powered agents, each guided by specific prompts. Our research applies this paradigm to financial QA tasks, employing two specialized agents: a financial analyst expert and a critic. The expert interprets questions and analyzes hybrid financial data, while the critic evaluates and refines these responses. This iterative, collaborative approach enhances the accuracy of financial analysis, particularly for queries requiring advanced numerical reasoning.
+3.1. Multi-Agent QA Framework
+Our multi-agent QA framework experiments with three different settings:
+Single-Agent Setting:
+This framework, as illustrated in Figure 1, consists of two primary components: an executor agent and a financial expert agent. The financial expert agent is built upon a large language model and is equipped with specific financial analysis capabilities through a crafted system message, effectively providing the agent with a specialized persona. This system message is shown in Table 1. Despite having two components, we categorize this as a single-agent system because it utilizes only one LLM-based agent (the financial expert) guided by the specific system prompt.
+The process can be formalized as follows:
+ | (1)
+ | 
+ | 
+ | 
+In this formulation, represents the output generated by the agent, which includes a detailed, step-by-step response outlining the agent’s thinking process, the numbers extracted from the provided data, the mathematical operations performed, and the final answer to the question. The inputs to the agent include , which represents the input text data; , which denotes any tabular data provided; and , which is the specific question. refers to the system prompt. The term represents the LLM-based financial expert agent, which handles these inputs to generate the final output .
+Two-Agent Setting:
+This two-agent setting, illustrated in Figure 2, enhances our framework by incorporating a critic agent, guided by a system message shown in Figure 1, to refine the analysis process. The initial response from the financial expert agent is obtained in the single-agent setting. Subsequently, the critic agent, represented by , receives the original question , input text , tabular data , its specific prompt , and the financial expert’s initial answer . The critic agent then generates a reflective or critical comment , as formalized in Equation (2):
+ | (2)
+ | 
+ | 
+ | 
+This comment is then fed back to the financial expert agent, , along with its system prompt . The financial expert agent uses this feedback to refine its reasoning, calculations, and analysis, producing a revised answer, , as expressed in Equation (3):
+ | (3)
+ | 
+ | 
+ | 
+The detailed workflow of this two-agent system is illustrated in Figure 5 in Appendix A. As depicted in this figure, the fourth box demonstrates the critic agent’s role in providing feedback on the steps outlined in the financial expert’s initial answer. In this particular example, the critic agent identifies that the last step in the financial expert’s reasoning is incorrect. Subsequently, upon receiving this feedback, the financial expert agent revises its answer, correcting the identified error and providing the accurate steps along with the final answer. This example underscores the effectiveness of the iterative refinement process, demonstrating how the interplay between the critic and financial expert agents leads to more accurate answers.
+Three-Agent Setting:
+In this configuration, as shown in Figure 3, we leverage two specialized critic agents, each focusing on refining specific aspects of the response. The refinement process is divided into two sub-tasks, with each critic agent specializing in one aspect. Both critic agents have their specific system messages, as depicted in Figure 2.
+The process is formalized as follows:
+ | (4)
+ | 
+ | 
+ | 
+ | (5)
+ | 
+ | 
+ | 
+ | (6)
+ | 
+ | 
+ | 
+The first critic agent, represented by , is provided with the tabular data , text data , the question , and the initial answer from the financial expert agent. This agent is specifically prompted by to give feedback on the numbers extracted to answer the question.
+Following this, the context, along with the feedback from the first critic agent, is passed to the second critic agent, . This agent, guided by its prompt , reviews the calculation steps and reasoning process used to derive the final answer, producing feedback .
+Lastly, both refinement messages and are passed to the financial expert agent, , which then refines its answer based on this feedback, producing . This multi-layered critique process allows for a more comprehensive review of both the data extraction and the reasoning steps, potentially leading to more accurate responses.
+3.2. Implementation Details
+All multi-agent systems in our study are implemented using the AutoGen framework (Wu et al. 2023), an open-source system for multi-agent development. The executor agent is constructed using the UserProxyAgent class from AutoGen, while the financial expert and critic agents are implemented using the AssistantAgent class. Our study focuses on improving the numerical reasoning capabilities of open-source LLMs through collaborative agent interactions.
+In line with this objective, we equip the financial expert and critic agents with LLMs and experiment with two settings. In the first setting, we use LLaMA3-8B for both the financial expert and critic agents. To investigate the effect of model size, we conduct a second set of experiments using the larger LLaMA3-70B model. For all experiments, the temperature parameter is set to 0.1 to ensure consistent outputs from the models.
+This experimental setup allows us to evaluate the impact of refinement and specialized critique on the quality and accuracy of financial analysis and question-answering tasks.
+4. Experiments
+To validate the effectiveness of our proposed multi-agent framework, we conduct comprehensive experiments comparing it against several state-of-the-art models.
+4.1. Datasets and Evaluation Metrics
+We apply the proposed framework to three popular tabular and textual QA datasets that require numerical reasoning. These datasets are:
+• 
+FinQA (Chen et al. 2021): An expert-annotated dataset for financial QA, featuring tabular and textual data from financial reports. It tests numerical reasoning skills including addition, subtraction, multiplication, division, and numerical comparison. We use the test set, which comprises 1,147 questions.11
+ 1
+ The dataset was obtained from https://huggingface.co/TheFinAI
+• 
+ConvFinQA (Chen et al. 2022): A dataset derived from FinQA, designed to simulate conversation flow. It employs a framework for decomposing and concatenating of multi-hop questions, creating a more interactive and dialogue-like structure for financial QA tasks. We employ a subset of the dataset comprising 800 questions.22
+ 2
+ The dataset was obtained from https://huggingface.co/FinGPT
+• 
+TAT-QA (Zhu et al. 2021): A dataset built from tables and paragraphs extracted from financial reports. While the full test dataset contains 1,669 questions, we focus on the subset requiring numerical reasoning. We use 731 questions (approximately 40% of the total) that specifically demand numerical reasoning.33
+ 3
+ The dataset was obtained from https://huggingface.co/TheFinAI
+The subsets of datasets utilized in this study are accessible through our Hugging Face repository. 44
+ 4
+ https://huggingface.co/Sorour For performance evaluation, we employ the Exact Match (EM) metric. To optimize computational resources, critic agents only reassessed questions incorrectly answered in the single-agent setting. The final performance score for critic agents combines the single agent’s correct answers with additional correct answers from the critic agents (Renze and Guven 2024).
+4.2. Baseline Methods
+We compare the performance of our multi-agent QA framework, which incorporates smaller LLMs (LLaMA3-8B and LLaMA3-70B), against state-of-the-art fine-tuned LLMs on tabular and textual QA datasets. Our comparison includes:
+• 
+TAT-LLM (Zhu et al. 2024): Fine-tuned LLaMA-13B and LLaMA-70B models on a combination of tabular QA datasets. We report the results of the best-performing model.
+• 
+HUSKY (Kim et al. 2024): An approach that pre-trains an action generator to iteratively predict high-level steps and associated tools for solving tasks across different domains. It then fine-tunes base language models with high-quality training data to integrate highly expert models.
+Additionally, we contrast our framework with proprietary and larger LLMs, including GPT-4o-mini (one of the fastest and most cost-effective proprietary models), Claude 3.5 Sonnet, and LLaMA3.1-405B in a single-agent setting. This comparative analysis aims to demonstrate the effectiveness of our multi-agent framework, particularly highlighting the impact of the critic agent in improving multi-step reasoning.
+Figure 4. Performance Comparison of Single-Agent, Two-Agent, and Three-Agent Settings Across FinQA, ConvFinQA, and TAT-QA Datasets Using LLaMA3-8B and LLaMA3-70B Models
+ | Model
+ | 
+ | FinQA
+ | EM
+ | 
+ | Conv-FinQA
+ | EM
+ | 
+ | TAT-QA
+ | EM
+ | 
+ | LLaMA3.1-405B
+ | GPT-4o-mini
+ | Claude-3.5-Sonnet
+ | 
+ | 78.29
+ | 74.70
+ | 84.20
+ | 
+ | 85.71
+ | 81.62
+ | 86.34
+ | 
+ | 90.68
+ | 86.73
+ | 94.21
+ | 
+ | Baseline Models
+ | TAT-LLM-70B
+ | HUSKY-LLaMA
+ | 
+ | 
+ | 76.81
+ | 20.90
+ | 
+ | -
+ | -
+ | 
+ | -
+ | 42.3
+ | 
+ | LLaMA3-8B
+ | Single-Agent
+ | Two-Agent
+ | Three-Agent
+ | gain
+ | 
+ | 54.67
+ | 64.10
+ | 72.48
+ | +15.81
+ | 
+ | 56.94
+ | 65.58
+ | 71.49
+ | +14.55
+ | 
+ | 69.58
+ | 77.12
+ | 86.84
+ | +17.26
+ | 
+ | LLaMA3-70B
+ | Single-Agent
+ | Two-Agent
+ | Three-Agent
+ | gain(+)
+ | 
+ | 72.36
+ | 76.19
+ | 79.29
+ | +6.93
+ | 
+ | 78.69
+ | 82.58
+ | 83.45
+ | +4.76
+ | 
+ | 80.30
+ | 85.49
+ | 87.96
+ | +7.66
+Table 3. Performance comparison of Fine-Tuned TAT-LLM, HUSKY-LLM (results from respective papers (Zhu et al. 2024; Kim et al. 2024)), and LLaMA models (LLaMA3-8B and LLaMA3-70B) in Single-Agent, Two-Agent, and Three-Agent configurations. Includes multi-agent models (with performance gains over single-agent setup shown in green), as well as single-agent performance of Claude 3.5 Sonnet, LLaMA3.1-405B, and GPT-4-mini. Our results span across the FinQA, ConvFinQA, and TAT-QA datasets.
+5. Main Results
+Table 3 and Figure 4 summarize experimental outcomes. Our analysis reveals several key findings:
+Single-Agent Performance:
+The single-agent system utilizing LLaMA3-8B substantially underperformed compared to the TAT-LLM-70B model on the FinQA dataset (Note: For TAT-QA, we employed a subset of the dataset and therefore cannot report comprehensive results). This discrepancy highlights the limitations of smaller LLMs in financial QA tasks requiring numerical reasoning. Our examination of the responses indicated that the model often lacked sufficient financial knowledge to accurately interpret questions. In some instances, while it successfully extracted correct numerical data from texts and tables, it struggled to execute division operations accurately.
+Impact of Critic Agent:
+As depicted in Table 3 and Figure 4, incorporating a critic agent significantly enhanced performance, yielding an average improvement of 10% across all datasets for the LLaMA3-8B model. This substantial gain underscores the efficacy of our approach in enhancing the capabilities of smaller open-source LLMs in financial QA tasks. Upon examining the critic agent’s responses, we observed its ability to identify incorrect steps or miscalculations in deriving answers. However, when the initial question interpretation was inaccurate, the critic agent struggled to provide constructive feedback. The addition of a second critic agent further improved performance, resulting in an average margin increase of 5% across models.
+Effect of Model Size:
+In the single-agent configuration, LLaMA3-70B significantly outperformed the 8B version, even surpassing the three-agent setup on the ConvFinQA dataset. This superiority suggests enhanced numerical reasoning capabilities in larger models. Despite this improvement, LLaMA3-70B still encountered challenges in comprehending questions and accurately extracting numerical data from tables, though these issues were less prevalent compared to LLaMA3-8B. The larger model also exhibited fewer calculation errors.
+The introduction of a critic agent to the LLaMA3-70B model yielded more modest improvements of 3.83%, 3.89%, and 5.19% for the FinQA, ConvFinQA, and TAT-QA datasets, respectively. This smaller enhancement can be attributed to the model’s inherently lower rate of calculation errors, which limits the scope for improvement through error correction.
+Comparison with Larger LLMs:
+Among the single-agent performances of LLaMA3.1-405B, GPT-4o-mini, and Claude 3.5 Sonnet, the Sonnet model significantly outperformed its counterparts, showcasing impressive logical and numerical reasoning abilities in financial question comprehension and answer derivation. Notably, the LLaMA3.1-405B model marginally outperformed the GPT-4o-mini model, possibly due to more comprehensive training data that may have included financial information.
+Remarkably, our framework, particularly the three-agent LLaMA3-70B setting, performed comparably to or even surpassed larger and proprietary LLMs. This outcome highlights the effectiveness of our refinement process in enhancing smaller LLMs’ reasoning and calculation capabilities for financial QA tasks.
+Performance Across Datasets:
+We observed superior performance on ConvFinQA, especially for LLaMA3-70B, LLaMA3.1-405B, GPT-4o-mini, and Claude 3.5 Sonnet models. This dataset presents each intermediate step as a separate question, with answers provided for multi-step problems. This format minimizes the risk of incorrect information extraction from texts or tables, leading to higher overall performance compared to the FinQA dataset. A similar trend was noted for TAT-QA, which includes simpler questions, some requiring extraction of only a single number from a table without complex calculations.
+Conclusion:
+Our results demonstrate the efficacy of the proposed framework in significantly enhancing the performance of smaller LLMs. The framework’s output surpassed state-of-the-art fine-tuned LLMs, illustrating how our LLM-based agent approach can rival extensively trained models without the need for substantial computational resources. Furthermore, the results were comparable to, though slightly below, powerful LLMs like Claude 3.5 Sonnet. This suggests that our method could potentially reduce reliance on costly API calls to these advanced proprietary models while maintaining competitive performance in financial QA tasks.
+6. Conclusions and Future Work
+In this study, we introduced a multi-agent framework for financial QA tasks, demonstrating its effectiveness in enhancing the numerical reasoning capabilities of smaller LLMs over tabular and textual data. Our approach, which incorporates a critic agent for refinement, significantly improved the accuracy of smaller LLMs. Notably, our method achieved performance comparable to state-of-the-art fine-tuned models without the need for extensive computational resources for training. Although it slightly underperformed compared to the most advanced models like Claude 3.5 Sonnet, our framework offers a cost-effective alternative for tackling complex financial QA tasks, potentially reducing reliance on costly API calls to advanced LLMs.
+In future work, we aim to develop a multi-step expert agent for extracting and performing calculation steps, allowing us to observe the impact of multiple agents in deriving answers. Additionally, we plan to experiment with an iterative (multi-turn) refinement process, similar to a debate-like discussion, to examine the performance of a debate framework as explored in previous studies (Lin et al. 2024).
+References
+(1)
+Bubeck et al. (2023)
+Sébastien Bubeck, Varun Chandrasekaran, Ronen Eldan, Johannes Gehrke, Eric Horvitz, Ece Kamar, Peter Lee, Yin Tat Lee, Yuanzhi Li, Scott Lundberg, et al. 2023.
+Sparks of artificial general intelligence: Early experiments with gpt-4.
+arXiv preprint arXiv:2303.12712 (2023).
+Chen et al. (2023)
+Justin Chih-Yao Chen, Swarnadeep Saha, and Mohit Bansal. 2023.
+Reconcile: Round-table conference improves reasoning via consensus among diverse llms.
+arXiv preprint arXiv:2309.13007 (2023).
+Chen et al. (2021)
+Zhiyu Chen, Wenhu Chen, Charese Smiley, Sameena Shah, Iana Borova, Dylan Langdon, Reema Moussa, Matt Beane, Ting-Hao Huang, Bryan Routledge, et al. 2021.
+Finqa: A dataset of numerical reasoning over financial data.
+arXiv preprint arXiv:2109.00122 (2021).
+Chen et al. (2022)
+Zhiyu Chen, Shiyang Li, Charese Smiley, Zhiqiang Ma, Sameena Shah, and William Yang Wang. 2022.
+Convfinqa: Exploring the chain of numerical reasoning in conversational finance question answering.
+arXiv preprint arXiv:2210.03849 (2022).
+Cobbe et al. (2021)
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz Kaiser, Matthias Plappert, Jerry Tworek, Jacob Hilton, Reiichiro Nakano, et al. 2021.
+Training verifiers to solve math word problems.
+arXiv preprint arXiv:2110.14168 (2021).
+Du et al. (2023)
+Yilun Du, Shuang Li, Antonio Torralba, Joshua B Tenenbaum, and Igor Mordatch. 2023.
+Improving factuality and reasoning in language models through multiagent debate.
+arXiv preprint arXiv:2305.14325 (2023).
+Gou et al. (2023)
+Zhibin Gou, Zhihong Shao, Yeyun Gong, Yelong Shen, Yujiu Yang, Nan Duan, and Weizhu Chen. 2023.
+Critic: Large language models can self-correct with tool-interactive critiquing.
+arXiv preprint arXiv:2305.11738 (2023).
+Hao et al. (2023)
+Shibo Hao, Yi Gu, Haodi Ma, Joshua Jiahua Hong, Zhen Wang, Daisy Zhe Wang, and Zhiting Hu. 2023.
+Reasoning with language model is planning with world model.
+arXiv preprint arXiv:2305.14992 (2023).
+Kim et al. (2024)
+Joongwon Kim, Bhargavi Paranjape, Tushar Khot, and Hannaneh Hajishirzi. 2024.
+Husky: A Unified, Open-Source Language Agent for Multi-Step Reasoning.
+arXiv preprint arXiv:2406.06469 (2024).
+Lei et al. (2022)
+Fangyu Lei, Shizhu He, Xiang Li, Jun Zhao, and Kang Liu. 2022.
+Answering numerical reasoning questions in table-text hybrid contents with graph-based encoder and tree-based decoder.
+arXiv preprint arXiv:2209.07692 (2022).
+Lin et al. (2024)
+Zheng Lin, Zhenxing Niu, Zhibin Wang, and Yinghui Xu. 2024.
+Interpreting and Mitigating Hallucination in MLLMs through Multi-agent Debate.
+arXiv preprint arXiv:2407.20505 (2024).
+Minsky (1988)
+Marvin Minsky. 1988.
+Society of mind.
+Simon and Schuster.
+OpenAI (2022)
+OpenAI. 2022.
+ChatGPT.
+https://openai.com/blog/chatgpt
+Accessed: [Date you accessed the website].
+OpenAI (2023)
+OpenAI. 2023.
+GPT-4 Technical Report.
+Technical Report.
+Qin et al. (2023)
+Yujia Qin, Shihao Liang, Yining Ye, Kunlun Zhu, Lan Yan, Yaxi Lu, Yankai Lin, Xin Cong, Xiangru Tang, Bill Qian, et al. 2023.
+Toolllm: Facilitating large language models to master 16000+ real-world apis.
+arXiv preprint arXiv:2307.16789 (2023).
+Renze and Guven (2024)
+Matthew Renze and Erhan Guven. 2024.
+Self-Reflection in LLM Agents: Effects on Problem-Solving Performance.
+arXiv preprint arXiv:2405.06682 (2024).
+Richards et al. (2023)
+Toran Bruce Richards et al. 2023.
+Auto-GPT: an autonomous GPT-4 experiment (2023).
+URL https://github. com/Significant-Gravitas/Auto-GPT.[Software] (2023).
+Schimanski et al. (2024)
+Tobias Schimanski, Jingwei Ni, Mathias Kraus, Elliott Ash, and Markus Leippold. 2024.
+Towards faithful and robust llm specialists for evidence-based question-answering.
+arXiv preprint arXiv:2402.08277 (2024).
+Shinn et al. (2024)
+Noah Shinn, Federico Cassano, Ashwin Gopinath, Karthik Narasimhan, and Shunyu Yao. 2024.
+Reflexion: Language agents with verbal reinforcement learning.
+Advances in Neural Information Processing Systems 36 (2024).
+Touvron et al. (2023)
+Hugo Touvron, Thibaut Lavril, Gautier Izacard, Xavier Martinet, Marie-Anne Lachaux, Timothée Lacroix, Baptiste Rozière, Naman Goyal, Eric Hambro, Faisal Azhar, et al. 2023.
+Llama: Open and efficient foundation language models.
+arXiv preprint arXiv:2302.13971 (2023).
+Wu et al. (2023)
+Qingyun Wu, Gagan Bansal, Jieyu Zhang, Yiran Wu, Shaokun Zhang, Erkang Zhu, Beibin Li, Li Jiang, Xiaoyun Zhang, and Chi Wang. 2023.
+Autogen: Enabling next-gen llm applications via multi-agent conversation framework.
+arXiv preprint arXiv:2308.08155 (2023).
+Xing (2024)
+Frank Xing. 2024.
+Designing Heterogeneous LLM Agents for Financial Sentiment Analysis.
+arXiv preprint arXiv:2401.05799 (2024).
+Xu et al. (2023)
+Fangzhi Xu, Qika Lin, Jiawei Han, Tianzhe Zhao, Jun Liu, and Erik Cambria. 2023.
+Are large language models really good logical reasoners? a comprehensive evaluation from deductive, inductive and abductive views.
+arXiv preprint arXiv:2306.09841 (2023).
+Yao et al. (2022)
+Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao. 2022.
+React: Synergizing reasoning and acting in language models.
+arXiv preprint arXiv:2210.03629 (2022).
+Zhao et al. (2023)
+Wayne Xin Zhao, Kun Zhou, Junyi Li, Tianyi Tang, Xiaolei Wang, Yupeng Hou, Yingqian Min, Beichen Zhang, Junjie Zhang, Zican Dong, et al. 2023.
+A survey of large language models.
+arXiv preprint arXiv:2303.18223 (2023).
+Zhou et al. (2022)
+Yongwei Zhou, Junwei Bao, Chaoqun Duan, Youzheng Wu, Xiaodong He, and Tiejun Zhao. 2022.
+Unirpg: Unified discrete reasoning over table and text as program generation.
+arXiv preprint arXiv:2210.08249 (2022).
+Zhu et al. (2021)
+Fengbin Zhu, Wenqiang Lei, Youcheng Huang, Chao Wang, Shuo Zhang, Jiancheng Lv, Fuli Feng, and Tat-Seng Chua. 2021.
+TAT-QA: A question answering benchmark on a hybrid of tabular and textual content in finance.
+arXiv preprint arXiv:2105.07624 (2021).
+Zhu et al. (2023)
+Fengbin Zhu, Moxin Li, Junbin Xiao, Fuli Feng, Chao Wang, and Tat Seng Chua. 2023.
+Soargraph: Numerical reasoning over financial table-text data via semantic-oriented hierarchical graphs. In Companion Proceedings of the ACM Web Conference 2023. 1236–1244.
+Zhu et al. (2024)
+Fengbin Zhu, Ziyang Liu, Fuli Feng, Chao Wang, Moxin Li, and Tat-Seng Chua. 2024.
+Tat-llm: A specialized language model for discrete reasoning over tabular and textual data.
+arXiv preprint arXiv:2401.13223 (2024).
+Zhu et al. (2022)
+Xinyu Zhu, Junjie Wang, Lin Zhang, Yuxiang Zhang, Yongfeng Huang, Ruyi Gan, Jiaxing Zhang, and Yujiu Yang. 2022.
+Solving math word problems via cooperative reasoning induced language models.
+arXiv preprint arXiv:2210.16257 (2022).
+Zong et al. (2024)
+Chang Zong, Yuchen Yan, Weiming Lu, Eliot Huang, Jian Shao, and Yueting Zhuang. 2024.
+Triad: A Framework Leveraging a Multi-Role LLM-based Agent to Solve Knowledge Base Question Answering.
+arXiv preprint arXiv:2402.14320 (2024).
+Appendix A Appendix
+The image demonstrates the interaction between a financial expert agent and a critic agent. The workflow begins with the financial expert agent providing an initial answer to a given financial question. The critic agent then reviews this response, offering detailed feedback on the accuracy of calculations and the interpretation of financial data. Finally, the financial expert agent uses this critique to refine its answer, correcting any identified errors and improving the overall response. This iterative process showcases how the multi-agent framework enhances the accuracy of financial QA tasks, particularly in handling complex numerical reasoning and data interpretation challenges.
+Figure 5. Workflow of the Two-Agent Setting with Refinement Process 
+ Experimental support, please
+ view the build logs
+ for errors. Generated by
+ L
+ A
+ T
+ E
+ xml
+ .
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below:
+Click the "Report Issue" () button, located in the page header.
+Tip: You can select the relevant text first, to include it in your report.
+Our team has already identified the following issues. We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion, and welcome developer contributions.
+ We gratefully acknowledge support from
+ our major funders,
+ member institutions, ,
+ and all contributors.
+ About
+ ·
+ Help
+ ·
+ Contact
+ ·
+ Subscribe
+ ·
+ Copyright
+ ·
+ Privacy
+ ·
+ Accessibility
+ ·
+ Operational Status (opens in new tab)
+Major funding support from

@@ -1,0 +1,111 @@
+# Compiled class file
+*.class
+
+# Log file
+*.log
+
+# BlueJ files
+*.ctxt
+
+# Mobile Tools for Java (J2ME)
+.mtj.tmp/
+
+# Package Files #
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+hs_err_pid*
+replay_pid*
+
+.DS_Store
+.vite-ssg-dist
+.vite-ssg-temp
+*.local
+dist
+dist-ssr
+node_modules
+.idea/
+*.log
+/target
+/.idea
+/.vscode
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+.DS_Store
+dist
+dist-ssr
+coverage
+*.local
+
+/cypress/videos/
+/cypress/screenshots/
+
+# Editor directories and files
+frontend/.vscode/*
+frontend/!.vscode/extensions.json
+frontend/!.vscode/settings.json
+frontend/!.vscode/launch.json
+.idea
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+frontend/package-lock.json
+frontend/yarn.lock
+
+.VSCodeCounter
+frontend/src/typings/components.d.ts
+frontend/src/typings/auto-imports.d.ts
+frontend/public/languages
+frontend/public/themes
+src/main/resources/application.yml~
+
+# ================= 上传 GitHub 前补充 =================
+
+# ---- 本地工具缓存（体积大，禁止提交）----
+.pnpm-store/
+.corepack/
+.piptmp/
+.qoder/
+.skills/
+.venv/
+venv/
+
+# ---- Python 缓存 ----
+__pycache__/
+*.pyc
+.pytest_cache/
+python/parse-service/pytest-cache-files-*/
+
+# ---- 本地环境变量（可能含 API Key；frontend/.env 无密钥，保留提交）----
+.env
+.env.local
+!.env.example
+!frontend/.env
+
+# ---- 运行时语料/数据集（体积大且可再获取，见 scripts/download_data.sh）----
+data/
+
+# ---- 评测数据集缓存（prepare_datasets.py 可再生成，含本机绝对路径）----
+scripts/eval/datasets/
+
+# ---- 个人材料 ----
+docs/resume/
+

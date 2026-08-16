@@ -1,0 +1,702 @@
+{
+  "meta": {
+    "module": "retrieval",
+    "generated_at": "20260814-211000",
+    "note": "命中判定：ground_truth 数值键（|v|>=1 且非1/100，1e-6 相对容差）或 指标名+年份 双条件；NDCG@10 按单相关文档 IDCG=1 归一。indicator 类 query 的答案多为计算比值，文档内无对应数值，Recall 天然偏低，报告按 task_type 分组呈现以区分。",
+    "hit_definition": "chunk(textContent+tableMarkdown) 含 gold 数值 或 指标名+年份"
+  },
+  "summary": {
+    "generated_at": "20260814-211000",
+    "params": {
+      "top_k": 10,
+      "rerank_paths": [
+        false,
+        true
+      ],
+      "empty_ratio_alert": 0.2
+    },
+    "paths": {
+      "rerank_False": {
+        "n": 3,
+        "recall5": 0.0,
+        "recall10": 0.0,
+        "mrr": 0.0,
+        "ndcg10": 0.0,
+        "empty_ratio": 0.0,
+        "empty_count": 0,
+        "alert": false
+      },
+      "rerank_True": {
+        "n": 3,
+        "recall5": 0.0,
+        "recall10": 0.0,
+        "mrr": 0.0,
+        "ndcg10": 0.0,
+        "empty_ratio": 0.0,
+        "empty_count": 0,
+        "alert": false
+      }
+    },
+    "by_type": {
+      "fact": {
+        "rerank_False": {
+          "n": 3,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "mrr": 0.0,
+          "ndcg10": 0.0,
+          "empty_ratio": 0.0,
+          "empty_count": 0
+        },
+        "rerank_True": {
+          "n": 3,
+          "recall5": 0.0,
+          "recall10": 0.0,
+          "mrr": 0.0,
+          "ndcg10": 0.0,
+          "empty_ratio": 0.0,
+          "empty_count": 0
+        }
+      },
+      "indicator": {
+        "rerank_False": {
+          "n": 0,
+          "recall5": null,
+          "recall10": null,
+          "mrr": null,
+          "ndcg10": null,
+          "empty_ratio": 1.0
+        },
+        "rerank_True": {
+          "n": 0,
+          "recall5": null,
+          "recall10": null,
+          "mrr": null,
+          "ndcg10": null,
+          "empty_ratio": 1.0
+        }
+      }
+    }
+  },
+  "per_query": [
+    {
+      "task_id": "348fa9ddd50a4e2398b746208e908de7",
+      "task_type": "fact",
+      "company_code": "603421.SH",
+      "query": "提取公司合并财务报表中2022，2023的归属于母公司所有者的净利润等数据。输出一个markdown格式的表格，列名为项目,2022，2023",
+      "gold": {
+        "values": [
+          118680630.51,
+          131220189.16
+        ],
+        "names": [
+          "归属于母公司所有者的净利润"
+        ],
+        "years": [
+          "2022",
+          "2023"
+        ]
+      },
+      "paths": {
+        "rerank_False": {
+          "recall5": 0,
+          "recall10": 0,
+          "mrr": 0.0,
+          "ndcg10": 0.0,
+          "first_hit_rank": null,
+          "empty": false,
+          "hit_way": null,
+          "hits_detail": [
+            {
+              "rank": 1,
+              "fileMd5": "01fd9cc6ba8dcba2e78e6cd4e89f0cc3",
+              "chunkId": 1989,
+              "blockType": "paragraph",
+              "pageNo": 46,
+              "hit": false
+            },
+            {
+              "rank": 2,
+              "fileMd5": "f6dcf6b34de7aed1b3880b80d5b43835",
+              "chunkId": 2199,
+              "blockType": "paragraph",
+              "pageNo": 48,
+              "hit": false
+            },
+            {
+              "rank": 3,
+              "fileMd5": "3bb79858156e1be66309c74e2d43ce16",
+              "chunkId": 1583,
+              "blockType": "paragraph",
+              "pageNo": 36,
+              "hit": false
+            },
+            {
+              "rank": 4,
+              "fileMd5": "05b014df27b18cc1f71fc2b0e890db38",
+              "chunkId": 2387,
+              "blockType": "paragraph",
+              "pageNo": 54,
+              "hit": false
+            },
+            {
+              "rank": 5,
+              "fileMd5": "4ae6731d8c76f76d632d1cbb00fc4d1b",
+              "chunkId": 2298,
+              "blockType": "paragraph",
+              "pageNo": 61,
+              "hit": false
+            },
+            {
+              "rank": 6,
+              "fileMd5": "0bf374de604a86c60ddea3d3933ff63b",
+              "chunkId": 1631,
+              "blockType": "paragraph",
+              "pageNo": 42,
+              "hit": false
+            },
+            {
+              "rank": 7,
+              "fileMd5": "1ba5dfa5c36e21695c502f76210957be",
+              "chunkId": 2482,
+              "blockType": "table",
+              "pageNo": 54,
+              "hit": false
+            },
+            {
+              "rank": 8,
+              "fileMd5": "1ba5dfa5c36e21695c502f76210957be",
+              "chunkId": 4575,
+              "blockType": "table",
+              "pageNo": 96,
+              "hit": false
+            },
+            {
+              "rank": 9,
+              "fileMd5": "56f49fb403c4b488e4928669123c3d4b",
+              "chunkId": 2299,
+              "blockType": "table",
+              "pageNo": 52,
+              "hit": false
+            },
+            {
+              "rank": 10,
+              "fileMd5": "233c4c50b3aca247cebcd87a2bb255da",
+              "chunkId": 1359,
+              "blockType": "table",
+              "pageNo": 34,
+              "hit": false
+            }
+          ]
+        },
+        "rerank_True": {
+          "recall5": 0,
+          "recall10": 0,
+          "mrr": 0.0,
+          "ndcg10": 0.0,
+          "first_hit_rank": null,
+          "empty": false,
+          "hit_way": null,
+          "hits_detail": [
+            {
+              "rank": 1,
+              "fileMd5": "01fd9cc6ba8dcba2e78e6cd4e89f0cc3",
+              "chunkId": 1989,
+              "blockType": "paragraph",
+              "pageNo": 46,
+              "hit": false
+            },
+            {
+              "rank": 2,
+              "fileMd5": "f6dcf6b34de7aed1b3880b80d5b43835",
+              "chunkId": 2199,
+              "blockType": "paragraph",
+              "pageNo": 48,
+              "hit": false
+            },
+            {
+              "rank": 3,
+              "fileMd5": "3bb79858156e1be66309c74e2d43ce16",
+              "chunkId": 1583,
+              "blockType": "paragraph",
+              "pageNo": 36,
+              "hit": false
+            },
+            {
+              "rank": 4,
+              "fileMd5": "05b014df27b18cc1f71fc2b0e890db38",
+              "chunkId": 2387,
+              "blockType": "paragraph",
+              "pageNo": 54,
+              "hit": false
+            },
+            {
+              "rank": 5,
+              "fileMd5": "4ae6731d8c76f76d632d1cbb00fc4d1b",
+              "chunkId": 2298,
+              "blockType": "paragraph",
+              "pageNo": 61,
+              "hit": false
+            },
+            {
+              "rank": 6,
+              "fileMd5": "0bf374de604a86c60ddea3d3933ff63b",
+              "chunkId": 1631,
+              "blockType": "paragraph",
+              "pageNo": 42,
+              "hit": false
+            },
+            {
+              "rank": 7,
+              "fileMd5": "1ba5dfa5c36e21695c502f76210957be",
+              "chunkId": 2482,
+              "blockType": "table",
+              "pageNo": 54,
+              "hit": false
+            },
+            {
+              "rank": 8,
+              "fileMd5": "1ba5dfa5c36e21695c502f76210957be",
+              "chunkId": 4575,
+              "blockType": "table",
+              "pageNo": 96,
+              "hit": false
+            },
+            {
+              "rank": 9,
+              "fileMd5": "56f49fb403c4b488e4928669123c3d4b",
+              "chunkId": 2299,
+              "blockType": "table",
+              "pageNo": 52,
+              "hit": false
+            },
+            {
+              "rank": 10,
+              "fileMd5": "233c4c50b3aca247cebcd87a2bb255da",
+              "chunkId": 1359,
+              "blockType": "table",
+              "pageNo": 34,
+              "hit": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "5b9899ec39fc4e4c9553c1ccf78e8509",
+      "task_type": "fact",
+      "company_code": "603421.SH",
+      "query": "提取公司合并财务报表中2022，2023的归属于母公司所有者权益合计,应付职工薪酬,营业收入,筹资活动产生的现金流量净额等数据。输出一个markdown格式的表格，列名为项目,2022，2023",
+      "gold": {
+        "values": [
+          3323802419.44,
+          3419152129.33,
+          253186195.95,
+          273419184.02,
+          3114981021.66,
+          3632703199.78,
+          423802752.01,
+          166647517.64
+        ],
+        "names": [
+          "归属于母公司所有者权益合计",
+          "应付职工薪酬",
+          "营业收入",
+          "筹资活动产生的现金流量净额"
+        ],
+        "years": [
+          "2022",
+          "2023"
+        ]
+      },
+      "paths": {
+        "rerank_False": {
+          "recall5": 0,
+          "recall10": 0,
+          "mrr": 0.0,
+          "ndcg10": 0.0,
+          "first_hit_rank": null,
+          "empty": false,
+          "hit_way": null,
+          "hits_detail": [
+            {
+              "rank": 1,
+              "fileMd5": "01fd9cc6ba8dcba2e78e6cd4e89f0cc3",
+              "chunkId": 1989,
+              "blockType": "paragraph",
+              "pageNo": 46,
+              "hit": false
+            },
+            {
+              "rank": 2,
+              "fileMd5": "0bf374de604a86c60ddea3d3933ff63b",
+              "chunkId": 1425,
+              "blockType": "table",
+              "pageNo": 40,
+              "hit": false
+            },
+            {
+              "rank": 3,
+              "fileMd5": "233c4c50b3aca247cebcd87a2bb255da",
+              "chunkId": 1697,
+              "blockType": "table",
+              "pageNo": 39,
+              "hit": false
+            },
+            {
+              "rank": 4,
+              "fileMd5": "01fd9cc6ba8dcba2e78e6cd4e89f0cc3",
+              "chunkId": 570,
+              "blockType": "table",
+              "pageNo": 13,
+              "hit": false
+            },
+            {
+              "rank": 5,
+              "fileMd5": "33b443b8cebd5691dd2f724d43da91ea",
+              "chunkId": 1968,
+              "blockType": "table",
+              "pageNo": 49,
+              "hit": false
+            },
+            {
+              "rank": 6,
+              "fileMd5": "56f49fb403c4b488e4928669123c3d4b",
+              "chunkId": 2575,
+              "blockType": "table",
+              "pageNo": 56,
+              "hit": false
+            },
+            {
+              "rank": 7,
+              "fileMd5": "154d9523669db0a607ef850e49159810",
+              "chunkId": 2594,
+              "blockType": "table",
+              "pageNo": 53,
+              "hit": false
+            },
+            {
+              "rank": 8,
+              "fileMd5": "233c4c50b3aca247cebcd87a2bb255da",
+              "chunkId": 1856,
+              "blockType": "table",
+              "pageNo": 41,
+              "hit": false
+            },
+            {
+              "rank": 9,
+              "fileMd5": "4ae6731d8c76f76d632d1cbb00fc4d1b",
+              "chunkId": 2648,
+              "blockType": "table",
+              "pageNo": 67,
+              "hit": false
+            },
+            {
+              "rank": 10,
+              "fileMd5": "1ba5dfa5c36e21695c502f76210957be",
+              "chunkId": 2756,
+              "blockType": "table",
+              "pageNo": 58,
+              "hit": false
+            }
+          ]
+        },
+        "rerank_True": {
+          "recall5": 0,
+          "recall10": 0,
+          "mrr": 0.0,
+          "ndcg10": 0.0,
+          "first_hit_rank": null,
+          "empty": false,
+          "hit_way": null,
+          "hits_detail": [
+            {
+              "rank": 1,
+              "fileMd5": "01fd9cc6ba8dcba2e78e6cd4e89f0cc3",
+              "chunkId": 1989,
+              "blockType": "paragraph",
+              "pageNo": 46,
+              "hit": false
+            },
+            {
+              "rank": 2,
+              "fileMd5": "0bf374de604a86c60ddea3d3933ff63b",
+              "chunkId": 1425,
+              "blockType": "table",
+              "pageNo": 40,
+              "hit": false
+            },
+            {
+              "rank": 3,
+              "fileMd5": "233c4c50b3aca247cebcd87a2bb255da",
+              "chunkId": 1697,
+              "blockType": "table",
+              "pageNo": 39,
+              "hit": false
+            },
+            {
+              "rank": 4,
+              "fileMd5": "01fd9cc6ba8dcba2e78e6cd4e89f0cc3",
+              "chunkId": 570,
+              "blockType": "table",
+              "pageNo": 13,
+              "hit": false
+            },
+            {
+              "rank": 5,
+              "fileMd5": "33b443b8cebd5691dd2f724d43da91ea",
+              "chunkId": 1968,
+              "blockType": "table",
+              "pageNo": 49,
+              "hit": false
+            },
+            {
+              "rank": 6,
+              "fileMd5": "56f49fb403c4b488e4928669123c3d4b",
+              "chunkId": 2575,
+              "blockType": "table",
+              "pageNo": 56,
+              "hit": false
+            },
+            {
+              "rank": 7,
+              "fileMd5": "154d9523669db0a607ef850e49159810",
+              "chunkId": 2594,
+              "blockType": "table",
+              "pageNo": 53,
+              "hit": false
+            },
+            {
+              "rank": 8,
+              "fileMd5": "233c4c50b3aca247cebcd87a2bb255da",
+              "chunkId": 1856,
+              "blockType": "table",
+              "pageNo": 41,
+              "hit": false
+            },
+            {
+              "rank": 9,
+              "fileMd5": "4ae6731d8c76f76d632d1cbb00fc4d1b",
+              "chunkId": 2648,
+              "blockType": "table",
+              "pageNo": 67,
+              "hit": false
+            },
+            {
+              "rank": 10,
+              "fileMd5": "1ba5dfa5c36e21695c502f76210957be",
+              "chunkId": 2756,
+              "blockType": "table",
+              "pageNo": 58,
+              "hit": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "task_id": "c2901f8f116842e1b4f074c65a126665",
+      "task_type": "fact",
+      "company_code": "603421.SH",
+      "query": "提取公司合并财务报表中2022，2023的应付债券,应付帐款等数据。输出一个markdown格式的表格，列名为项目,2022，2023",
+      "gold": {
+        "values": [
+          444381300.07,
+          530866113.48
+        ],
+        "names": [
+          "应付债券",
+          "应付帐款"
+        ],
+        "years": [
+          "2022",
+          "2023"
+        ]
+      },
+      "paths": {
+        "rerank_False": {
+          "recall5": 0,
+          "recall10": 0,
+          "mrr": 0.0,
+          "ndcg10": 0.0,
+          "first_hit_rank": null,
+          "empty": false,
+          "hit_way": null,
+          "hits_detail": [
+            {
+              "rank": 1,
+              "fileMd5": "56f49fb403c4b488e4928669123c3d4b",
+              "chunkId": 5558,
+              "blockType": "table",
+              "pageNo": 115,
+              "hit": false
+            },
+            {
+              "rank": 2,
+              "fileMd5": "1ba5dfa5c36e21695c502f76210957be",
+              "chunkId": 4419,
+              "blockType": "table",
+              "pageNo": 93,
+              "hit": false
+            },
+            {
+              "rank": 3,
+              "fileMd5": "01fd9cc6ba8dcba2e78e6cd4e89f0cc3",
+              "chunkId": 6498,
+              "blockType": "table",
+              "pageNo": 142,
+              "hit": false
+            },
+            {
+              "rank": 4,
+              "fileMd5": "4ae6731d8c76f76d632d1cbb00fc4d1b",
+              "chunkId": 6682,
+              "blockType": "table",
+              "pageNo": 153,
+              "hit": false
+            },
+            {
+              "rank": 5,
+              "fileMd5": "4ae6731d8c76f76d632d1cbb00fc4d1b",
+              "chunkId": 6697,
+              "blockType": "table",
+              "pageNo": 153,
+              "hit": false
+            },
+            {
+              "rank": 6,
+              "fileMd5": "343f1a38c0f9e15c8d36645fe8a4f4fd",
+              "chunkId": 1975,
+              "blockType": "table",
+              "pageNo": 49,
+              "hit": false
+            },
+            {
+              "rank": 7,
+              "fileMd5": "01fd9cc6ba8dcba2e78e6cd4e89f0cc3",
+              "chunkId": 6363,
+              "blockType": "table",
+              "pageNo": 140,
+              "hit": false
+            },
+            {
+              "rank": 8,
+              "fileMd5": "4387346469c21aad65752d3f3747600f",
+              "chunkId": 1669,
+              "blockType": "table",
+              "pageNo": 40,
+              "hit": false
+            },
+            {
+              "rank": 9,
+              "fileMd5": "01fd9cc6ba8dcba2e78e6cd4e89f0cc3",
+              "chunkId": 6448,
+              "blockType": "table",
+              "pageNo": 141,
+              "hit": false
+            },
+            {
+              "rank": 10,
+              "fileMd5": "f6dcf6b34de7aed1b3880b80d5b43835",
+              "chunkId": 6828,
+              "blockType": "table",
+              "pageNo": 140,
+              "hit": false
+            }
+          ]
+        },
+        "rerank_True": {
+          "recall5": 0,
+          "recall10": 0,
+          "mrr": 0.0,
+          "ndcg10": 0.0,
+          "first_hit_rank": null,
+          "empty": false,
+          "hit_way": null,
+          "hits_detail": [
+            {
+              "rank": 1,
+              "fileMd5": "56f49fb403c4b488e4928669123c3d4b",
+              "chunkId": 5558,
+              "blockType": "table",
+              "pageNo": 115,
+              "hit": false
+            },
+            {
+              "rank": 2,
+              "fileMd5": "1ba5dfa5c36e21695c502f76210957be",
+              "chunkId": 4419,
+              "blockType": "table",
+              "pageNo": 93,
+              "hit": false
+            },
+            {
+              "rank": 3,
+              "fileMd5": "01fd9cc6ba8dcba2e78e6cd4e89f0cc3",
+              "chunkId": 6498,
+              "blockType": "table",
+              "pageNo": 142,
+              "hit": false
+            },
+            {
+              "rank": 4,
+              "fileMd5": "4ae6731d8c76f76d632d1cbb00fc4d1b",
+              "chunkId": 6682,
+              "blockType": "table",
+              "pageNo": 153,
+              "hit": false
+            },
+            {
+              "rank": 5,
+              "fileMd5": "4ae6731d8c76f76d632d1cbb00fc4d1b",
+              "chunkId": 6697,
+              "blockType": "table",
+              "pageNo": 153,
+              "hit": false
+            },
+            {
+              "rank": 6,
+              "fileMd5": "343f1a38c0f9e15c8d36645fe8a4f4fd",
+              "chunkId": 1975,
+              "blockType": "table",
+              "pageNo": 49,
+              "hit": false
+            },
+            {
+              "rank": 7,
+              "fileMd5": "01fd9cc6ba8dcba2e78e6cd4e89f0cc3",
+              "chunkId": 6363,
+              "blockType": "table",
+              "pageNo": 140,
+              "hit": false
+            },
+            {
+              "rank": 8,
+              "fileMd5": "4387346469c21aad65752d3f3747600f",
+              "chunkId": 1669,
+              "blockType": "table",
+              "pageNo": 40,
+              "hit": false
+            },
+            {
+              "rank": 9,
+              "fileMd5": "01fd9cc6ba8dcba2e78e6cd4e89f0cc3",
+              "chunkId": 6448,
+              "blockType": "table",
+              "pageNo": 141,
+              "hit": false
+            },
+            {
+              "rank": 10,
+              "fileMd5": "f6dcf6b34de7aed1b3880b80d5b43835",
+              "chunkId": 6828,
+              "blockType": "table",
+              "pageNo": 140,
+              "hit": false
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
