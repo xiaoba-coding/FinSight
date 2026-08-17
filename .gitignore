@@ -109,3 +109,6 @@ scripts/eval/datasets/
 # ---- 个人材料 ----
 docs/resume/
 
+# ---- 个人主页（独立部署仓库 xiaoba-coding.github.io，不嵌入主仓库）----
+docs/个人主页/
+
